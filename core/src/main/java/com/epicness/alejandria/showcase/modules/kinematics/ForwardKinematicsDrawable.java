@@ -10,8 +10,8 @@ import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWC
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
 import com.epicness.alejandria.showcase.stuff.modules.ModuleDrawable;
-import com.epicness.fundamentals.renderer.ShapeDrawerPlus;
-import com.epicness.fundamentals.renderer.ShapeRendererPlus;
+import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
+import com.epicness.fundamentals.rendering.ShapeRendererPlus;
 import com.epicness.fundamentals.stuff.shapes.bidimensional.ConnectedLine;
 
 public class ForwardKinematicsDrawable implements ModuleDrawable {

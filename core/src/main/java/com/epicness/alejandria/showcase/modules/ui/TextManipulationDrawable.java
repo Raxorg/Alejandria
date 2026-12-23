@@ -6,8 +6,8 @@ import static com.epicness.alejandria.showcase.constants.UIConstants.TEXT_MANIPU
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.epicness.alejandria.showcase.stuff.modules.ModuleDrawable;
-import com.epicness.fundamentals.renderer.ShapeDrawerPlus;
-import com.epicness.fundamentals.renderer.ShapeRendererPlus;
+import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
+import com.epicness.fundamentals.rendering.ShapeRendererPlus;
 import com.epicness.fundamentals.stuff.Text;
 
 public class TextManipulationDrawable implements ModuleDrawable {

@@ -1,10 +1,11 @@
-package com.epicness.fundamentals.renderer;
+package com.epicness.fundamentals.rendering;
 
 import static com.badlogic.gdx.math.MathUtils.degRad;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Polygon;
 import com.badlogic.gdx.math.Rectangle;
 
 import space.earlygrey.shapedrawer.ShapeDrawer;
@@ -13,10 +14,6 @@ public class ShapeDrawerPlus extends ShapeDrawer {
 
     public ShapeDrawerPlus(SpriteBatch spriteBatch, Sprite sprite) {
         super(spriteBatch, sprite);
-    }
-
-    public void line(float x1, float y1, float x2, float y2, float lineWidth, Color color) {
-        line(x1, y1, x2, y2, lineWidth, color, color);
     }
 
     public void circle(float x, float y, float radius, Color color) {
@@ -49,5 +46,11 @@ public class ShapeDrawerPlus extends ShapeDrawer {
         float auxColor = setColor(color);
         filledRectangle(rectangle.x, rectangle.y, rectangle.width, rectangle.height, degrees * degRad);
         setColor(auxColor);
+    }
+
+    public void polygon(Polygon polygon, Color color, float thickness) {
+        float oldColor = setColor(color);
+        polygon(polygon, thickness);
+        setColor(oldColor);
     }
 }

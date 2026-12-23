@@ -4,8 +4,8 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.DelayedRemovalArray;
 import com.epicness.alejandria.showcase.stuff.modules.ModuleDrawable;
-import com.epicness.fundamentals.renderer.ShapeDrawerPlus;
-import com.epicness.fundamentals.renderer.ShapeRendererPlus;
+import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
+import com.epicness.fundamentals.rendering.ShapeRendererPlus;
 import com.epicness.fundamentals.stuff.SpritePlus;
 import com.epicness.fundamentals.stuff.shapes.bidimensional.RectanglePlus;
 

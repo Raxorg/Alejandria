@@ -4,7 +4,7 @@ import static com.badlogic.gdx.graphics.Color.BLACK;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
-import com.epicness.fundamentals.renderer.ShapeDrawerPlus;
+import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
 import com.epicness.fundamentals.stuff.shapes.bidimensional.RectanglePlus;
 import com.epicness.fundamentals.utils.Random;
 

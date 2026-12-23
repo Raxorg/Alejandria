@@ -11,8 +11,8 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.epicness.alejandria.showcase.stuff.modules.ModuleDrawable;
 import com.epicness.alejandria.showcase.stuff.modules.fun.Laser;
-import com.epicness.fundamentals.renderer.ShapeDrawerPlus;
-import com.epicness.fundamentals.renderer.ShapeRendererPlus;
+import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
+import com.epicness.fundamentals.rendering.ShapeRendererPlus;
 
 public class LasersDrawable implements ModuleDrawable {
 

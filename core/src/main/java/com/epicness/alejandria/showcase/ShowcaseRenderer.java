@@ -5,7 +5,7 @@ import static com.epicness.alejandria.showcase.logic.ShowcaseHandler.debug;
 
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.epicness.alejandria.showcase.stuff.ShowcaseStuff;
-import com.epicness.fundamentals.renderer.Renderer;
+import com.epicness.fundamentals.rendering.Renderer;
 
 public class ShowcaseRenderer extends Renderer<ShowcaseStuff> {
 

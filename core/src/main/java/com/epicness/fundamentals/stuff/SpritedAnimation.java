@@ -8,7 +8,7 @@ import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
-import com.epicness.fundamentals.renderer.ShapeDrawerPlus;
+import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
 import com.epicness.fundamentals.stuff.interfaces.Buttonable;
 import com.epicness.fundamentals.stuff.interfaces.Transformable;
 
@@ -30,14 +30,6 @@ public class SpritedAnimation implements Buttonable, Transformable {
         this(frameDuration, NORMAL, spriteFrames);
     }
 
-    public void draw(SpriteBatch spriteBatch) {
-        animation.getKeyFrame(time).draw(spriteBatch);
-    }
-
-    public void drawDebug(ShapeDrawerPlus shapeDrawer) {
-        animation.getKeyFrame(time).drawDebug(shapeDrawer);
-    }
-
     @Override
     public boolean contains(float x, float y) {
         return animation.getKeyFrame(time).contains(x, y);
@@ -45,6 +37,14 @@ public class SpritedAnimation implements Buttonable, Transformable {
 
     public Rectangle getBoundingRectangle() {
         return animation.getKeyFrame(time).getBoundingRectangle();
+    }
+
+    public void draw(SpriteBatch spriteBatch) {
+        animation.getKeyFrame(time).draw(spriteBatch);
+    }
+
+    public void drawDebug(ShapeDrawerPlus shapeDrawer) {
+        animation.getKeyFrame(time).drawDebug(shapeDrawer);
     }
 
     @Override

@@ -4,6 +4,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
 import com.epicness.fundamentals.stuff.SpritedText;
 import com.epicness.fundamentals.stuff.Text;
 import com.epicness.fundamentals.stuff.interfaces.Buttonable;
@@ -36,6 +37,11 @@ public class AStarCostCell implements SpriteDrawable, Buttonable, Movable {
         spritedText.draw(spriteBatch);
         gCostText.draw(spriteBatch);
         hCostText.draw(spriteBatch);
+    }
+
+    @Override
+    public void drawDebug(SpriteBatch spriteBatch, ShapeDrawerPlus shapeDrawer) {
+        shapeDrawer.rectangle(getX(), getY(), spritedText.getWidth(), spritedText.getHeight());
     }
 
     @Override

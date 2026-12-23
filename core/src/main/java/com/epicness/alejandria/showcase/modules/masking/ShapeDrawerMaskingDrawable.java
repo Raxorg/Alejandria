@@ -8,8 +8,8 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.epicness.alejandria.showcase.stuff.modules.ModuleDrawable;
 import com.epicness.alejandria.showcase.stuff.modules.masking.SDTriangle;
-import com.epicness.fundamentals.renderer.ShapeDrawerPlus;
-import com.epicness.fundamentals.renderer.ShapeRendererPlus;
+import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
+import com.epicness.fundamentals.rendering.ShapeRendererPlus;
 import com.epicness.fundamentals.stuff.shapes.bidimensional.CirclePlus;
 
 public class ShapeDrawerMaskingDrawable implements ModuleDrawable {
@@ -92,7 +92,7 @@ public class ShapeDrawerMaskingDrawable implements ModuleDrawable {
 
     @Override
     public void drawDebug(ShapeDrawerPlus shapeDrawer) {
-        mask.drawDebug(shapeDrawer);
+        mask.drawDebug(null, shapeDrawer);
     }
 
     public CirclePlus getMask() {

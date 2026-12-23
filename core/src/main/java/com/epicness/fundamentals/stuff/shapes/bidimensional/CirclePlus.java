@@ -3,9 +3,10 @@ package com.epicness.fundamentals.stuff.shapes.bidimensional;
 import static com.badlogic.gdx.graphics.Color.WHITE;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
-import com.epicness.fundamentals.renderer.ShapeDrawerPlus;
+import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
 import com.epicness.fundamentals.stuff.interfaces.Buttonable;
 import com.epicness.fundamentals.stuff.interfaces.ShapeDrawable;
 import com.epicness.fundamentals.stuff.interfaces.Transformable;
@@ -110,7 +111,8 @@ public class CirclePlus implements Transformable, Buttonable, ShapeDrawable {
         shapeRenderer.circle(x + radius, y + radius, radius);
     }
 
-    public void drawDebug(ShapeDrawerPlus shapeDrawer) {
+    @Override
+    public void drawDebug(SpriteBatch spriteBatch, ShapeDrawerPlus shapeDrawer) {
         shapeDrawer.circle(x + radius, y + radius, radius, 1.5f, WHITE);
     }
 

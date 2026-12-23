@@ -1,4 +1,4 @@
-package com.epicness.fundamentals.renderer;
+package com.epicness.fundamentals.rendering;
 
 import static com.epicness.fundamentals.assets.SharedAssetPaths.SPRITESNEAREST_ATLAS;
 import static com.epicness.fundamentals.constants.SharedConstants.DEFAULT_VIEWPORT_HEIGHT;
@@ -8,12 +8,13 @@ import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.OrderedMap;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.epicness.fundamentals.SharedScreen;
 import com.epicness.fundamentals.ViewportSize;
 import com.epicness.fundamentals.stuff.SharedStuff;
 import com.epicness.fundamentals.stuff.Stuff;
-import com.epicness.fundamentals.stuff.shapes.bidimensional.Drawable2D;
+import com.epicness.fundamentals.stuff.interfaces.Drawable2D;
 
 public abstract class Renderer<S extends Stuff<?>> {
 
@@ -28,8 +29,12 @@ public abstract class Renderer<S extends Stuff<?>> {
     protected final ShapeDrawerPlus shapeDrawer;
 
     public Renderer() {
+        this(new SpriteBatch());
+    }
+
+    protected Renderer(SpriteBatch customBatch) {
         viewport = new ExtendViewport(DEFAULT_VIEWPORT_WIDTH, DEFAULT_VIEWPORT_HEIGHT);
-        spriteBatch = new SpriteBatch();
+        spriteBatch = customBatch;
         shapeRenderer = new ShapeRendererPlus();
         shapeRenderer.setAutoShapeType(true);
         shapeDrawer = new ShapeDrawerPlus(spriteBatch, new TextureAtlas(SPRITESNEAREST_ATLAS.fileName).createSprite("pixel"));
@@ -68,9 +73,33 @@ public abstract class Renderer<S extends Stuff<?>> {
         return shapeDrawer;
     }
 
+    protected final void drawArray(Drawable2D[] array) {
+        for (int i = 0; i < array.length; i++) {
+            array[i].draw(spriteBatch, shapeDrawer);
+        }
+    }
+
     protected final void drawArray(Array<? extends Drawable2D> array) {
         for (int i = 0; i < array.size; i++) {
             array.get(i).draw(spriteBatch, shapeDrawer);
+        }
+    }
+
+    protected final void drawDebugArray(Array<? extends Drawable2D> array) {
+        for (int i = 0; i < array.size; i++) {
+            array.get(i).drawDebug(spriteBatch, shapeDrawer);
+        }
+    }
+
+    protected final <T> void drawMap(OrderedMap<T, ? extends Drawable2D> map) {
+        for (int i = 0; i < map.size; i++) {
+            map.get(map.orderedKeys().get(i)).draw(spriteBatch, shapeDrawer);
+        }
+    }
+
+    protected final <T> void drawDebugMap(OrderedMap<T, ? extends Drawable2D> map) {
+        for (int i = 0; i < map.size; i++) {
+            map.get(map.orderedKeys().get(i)).drawDebug(spriteBatch, shapeDrawer);
         }
     }
 

@@ -3,7 +3,7 @@ package com.epicness.alejandria.showcase.stuff.modules.fun;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.epicness.fundamentals.renderer.ShapeDrawerPlus;
+import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
 import com.epicness.fundamentals.stuff.SpritePlus;
 import com.epicness.fundamentals.stuff.interfaces.Transformable;
 

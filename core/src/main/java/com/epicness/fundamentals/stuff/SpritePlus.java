@@ -7,7 +7,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
-import com.epicness.fundamentals.renderer.ShapeDrawerPlus;
+import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
 import com.epicness.fundamentals.stuff.interfaces.Buttonable;
 import com.epicness.fundamentals.stuff.interfaces.SpriteDrawable;
 import com.epicness.fundamentals.stuff.interfaces.Transformable;
@@ -30,6 +30,11 @@ public class SpritePlus implements Buttonable, Transformable, SpriteDrawable {
     }
 
     public void drawDebug(ShapeDrawerPlus shapeDrawer) {
+        drawDebug(null, shapeDrawer);
+    }
+
+    @Override
+    public void drawDebug(SpriteBatch spriteBatch, ShapeDrawerPlus shapeDrawer) {
         shapeDrawer.rectangle(getBoundingRectangle());
     }
 

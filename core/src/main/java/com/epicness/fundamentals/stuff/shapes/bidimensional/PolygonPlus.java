@@ -1,8 +1,11 @@
 package com.epicness.fundamentals.stuff.shapes.bidimensional;
 
+import static com.badlogic.gdx.graphics.Color.WHITE;
+
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Polygon;
-import com.epicness.fundamentals.renderer.ShapeDrawerPlus;
+import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
 import com.epicness.fundamentals.stuff.interfaces.Movable;
 import com.epicness.fundamentals.stuff.interfaces.Rotatable;
 import com.epicness.fundamentals.stuff.interfaces.ShapeDrawable;
@@ -45,6 +48,11 @@ public class PolygonPlus extends Polygon implements ShapeDrawable, Movable, Rota
     public void draw(ShapeDrawerPlus shapeDrawer) {
         drawFilled(shapeDrawer);
         drawBorder(shapeDrawer);
+    }
+
+    @Override
+    public void drawDebug(SpriteBatch spriteBatch, ShapeDrawerPlus shapeDrawer) {
+        shapeDrawer.polygon(this, WHITE, 1.5f);
     }
 
     @Override
