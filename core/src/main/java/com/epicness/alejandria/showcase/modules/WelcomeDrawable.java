@@ -1,9 +1,9 @@
 package com.epicness.alejandria.showcase.modules;
 
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_STRIPE_HEIGHT;
 import static com.epicness.alejandria.showcase.constants.WelcomeConstants.CANVAS_HEIGHT;
 import static com.epicness.alejandria.showcase.constants.WelcomeConstants.CANVAS_Y;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -32,12 +32,12 @@ public class WelcomeDrawable implements ModuleDrawable {
             Gdx.app.error("SHADER LOG:", shader.getLog());
         }
         canvas = new SpritePlus(pixel);
-        canvas.setSize(VIEWPORT_WIDTH, CANVAS_HEIGHT);
+        canvas.setSize(VIEWPORT_SIZE.width, CANVAS_HEIGHT);
         canvas.setY(CANVAS_Y);
 
         authorText = new Text(pixelFont);
         authorText.setVerticallyCentered(true);
-        authorText.setWidth(VIEWPORT_WIDTH);
+        authorText.setWidth(VIEWPORT_SIZE.width);
         authorText.hAlignCenter();
         authorText.setY(SHOWCASE_STRIPE_HEIGHT * 1.5f);
         authorText.setText("By Luis \"Groxar\" Frontanilla");

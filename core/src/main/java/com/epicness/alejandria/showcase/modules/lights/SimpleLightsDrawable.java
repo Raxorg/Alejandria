@@ -1,6 +1,7 @@
 package com.epicness.alejandria.showcase.modules.lights;
 
 import static com.badlogic.gdx.graphics.Pixmap.Format.RGBA8888;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.LightsConstants.CIRCLE_RADIUS;
 import static com.epicness.alejandria.showcase.constants.LightsConstants.MAX_CIRCLE_X;
 import static com.epicness.alejandria.showcase.constants.LightsConstants.MAX_CIRCLE_Y;
@@ -14,8 +15,6 @@ import static com.epicness.alejandria.showcase.constants.LightsConstants.RECTANG
 import static com.epicness.alejandria.showcase.constants.LightsConstants.SHAPE_COUNT;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_SIZE;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_STRIPE_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
 
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -47,8 +46,8 @@ public class SimpleLightsDrawable implements ModuleDrawable {
     private final OrthographicCamera bufferCamera;
 
     public SimpleLightsDrawable() {
-        lightBuffer = new FrameBuffer(RGBA8888, (int) VIEWPORT_WIDTH, (int) VIEWPORT_HEIGHT, false);
-        bufferRegion = new TextureRegion(lightBuffer.getColorBufferTexture(), (int) VIEWPORT_WIDTH, (int) SHOWCASE_SIZE);
+        lightBuffer = new FrameBuffer(RGBA8888, (int) VIEWPORT_SIZE.width, (int) VIEWPORT_SIZE.height, false);
+        bufferRegion = new TextureRegion(lightBuffer.getColorBufferTexture(), (int) VIEWPORT_SIZE.width, (int) SHOWCASE_SIZE);
         bufferRegion.flip(false, true);
 
         circles = new CirclePlus[SHAPE_COUNT];
@@ -77,7 +76,7 @@ public class SimpleLightsDrawable implements ModuleDrawable {
         projectionMatrix = new Matrix4();
 
         bufferCamera = new OrthographicCamera();
-        bufferCamera.setToOrtho(false, VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+        bufferCamera.setToOrtho(false, VIEWPORT_SIZE.width, VIEWPORT_SIZE.height);
     }
 
     @Override

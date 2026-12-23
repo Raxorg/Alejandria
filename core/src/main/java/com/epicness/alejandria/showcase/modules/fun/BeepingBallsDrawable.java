@@ -2,12 +2,11 @@ package com.epicness.alejandria.showcase.modules.fun;
 
 import static com.badlogic.gdx.graphics.Color.BLACK;
 import static com.badlogic.gdx.graphics.Color.WHITE;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.FunConstants.BALLS;
 import static com.epicness.alejandria.showcase.constants.FunConstants.BALL_COLORS;
 import static com.epicness.alejandria.showcase.constants.FunConstants.LINE_THICKNESS;
 import static com.epicness.alejandria.showcase.constants.FunConstants.SPACING;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
 
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -39,13 +38,13 @@ public class BeepingBallsDrawable implements ModuleDrawable {
         spriteBatch.begin();
 
         shapeDrawer.line(
-            100f, VIEWPORT_HALF_HEIGHT,
-            100f + SPACING * BALLS, VIEWPORT_HALF_HEIGHT - SPACING * BALLS,
+            100f, VIEWPORT_SIZE.halfHeight,
+            100f + SPACING * BALLS, VIEWPORT_SIZE.halfHeight - SPACING * BALLS,
             LINE_THICKNESS
         );
         shapeDrawer.line(
-            VIEWPORT_WIDTH - 100f, VIEWPORT_HALF_HEIGHT,
-            VIEWPORT_WIDTH - 100f - SPACING * BALLS, VIEWPORT_HALF_HEIGHT - SPACING * BALLS,
+            VIEWPORT_SIZE.width - 100f, VIEWPORT_SIZE.halfHeight,
+            VIEWPORT_SIZE.width - 100f - SPACING * BALLS, VIEWPORT_SIZE.halfHeight - SPACING * BALLS,
             LINE_THICKNESS
         );
 

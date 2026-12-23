@@ -1,7 +1,6 @@
 package com.epicness.alejandria.showcase.modules.masking;
 
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_WIDTH;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
@@ -22,32 +21,32 @@ public class ShapeDrawerMaskingDrawable implements ModuleDrawable {
         float size = 200f;
 
         triangle1 = new SDTriangle(
-            VIEWPORT_HALF_WIDTH - size, VIEWPORT_HALF_HEIGHT - size,
-            VIEWPORT_HALF_WIDTH, VIEWPORT_HALF_HEIGHT,
-            VIEWPORT_HALF_WIDTH + size, VIEWPORT_HALF_HEIGHT - size);
+            VIEWPORT_SIZE.halfWidth - size, VIEWPORT_SIZE.halfHeight - size,
+            VIEWPORT_SIZE.halfWidth, VIEWPORT_SIZE.halfHeight,
+            VIEWPORT_SIZE.halfWidth + size, VIEWPORT_SIZE.halfHeight - size);
         triangle1.setColor(Color.BLUE);
 
         triangle2 = new SDTriangle(
-            VIEWPORT_HALF_WIDTH + size, VIEWPORT_HALF_HEIGHT + size,
-            VIEWPORT_HALF_WIDTH, VIEWPORT_HALF_HEIGHT,
-            VIEWPORT_HALF_WIDTH + size, VIEWPORT_HALF_HEIGHT - size);
+            VIEWPORT_SIZE.halfWidth + size, VIEWPORT_SIZE.halfHeight + size,
+            VIEWPORT_SIZE.halfWidth, VIEWPORT_SIZE.halfHeight,
+            VIEWPORT_SIZE.halfWidth + size, VIEWPORT_SIZE.halfHeight - size);
         triangle2.setColor(Color.GREEN);
 
         triangle3 = new SDTriangle(
-            VIEWPORT_HALF_WIDTH - size, VIEWPORT_HALF_HEIGHT + size,
-            VIEWPORT_HALF_WIDTH, VIEWPORT_HALF_HEIGHT,
-            VIEWPORT_HALF_WIDTH + size, VIEWPORT_HALF_HEIGHT + size);
+            VIEWPORT_SIZE.halfWidth - size, VIEWPORT_SIZE.halfHeight + size,
+            VIEWPORT_SIZE.halfWidth, VIEWPORT_SIZE.halfHeight,
+            VIEWPORT_SIZE.halfWidth + size, VIEWPORT_SIZE.halfHeight + size);
         triangle3.setColor1(Color.RED);
         triangle3.setColor2(Color.CLEAR);
         triangle3.setColor3(Color.CLEAR);
 
         triangle4 = new SDTriangle(
-            VIEWPORT_HALF_WIDTH - size, VIEWPORT_HALF_HEIGHT - size,
-            VIEWPORT_HALF_WIDTH, VIEWPORT_HALF_HEIGHT,
-            VIEWPORT_HALF_WIDTH - size, VIEWPORT_HALF_HEIGHT + size);
+            VIEWPORT_SIZE.halfWidth - size, VIEWPORT_SIZE.halfHeight - size,
+            VIEWPORT_SIZE.halfWidth, VIEWPORT_SIZE.halfHeight,
+            VIEWPORT_SIZE.halfWidth - size, VIEWPORT_SIZE.halfHeight + size);
         triangle4.setColor(Color.YELLOW);
 
-        mask = new CirclePlus(VIEWPORT_HALF_WIDTH, VIEWPORT_HALF_HEIGHT - size, size);
+        mask = new CirclePlus(VIEWPORT_SIZE.halfWidth, VIEWPORT_SIZE.halfHeight - size, size);
     }
 
     @Override

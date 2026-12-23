@@ -1,9 +1,7 @@
 package com.epicness.alejandria.showcase.modules.shaders;
 
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_SIZE;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_WIDTH;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -30,9 +28,9 @@ public class RaymarchingShaderDrawable implements ModuleDrawable {
         }
 
         canvas = new SpritePlus(pixel);
-        canvas.setSize(VIEWPORT_WIDTH, SHOWCASE_SIZE);
+        canvas.setSize(VIEWPORT_SIZE.width, SHOWCASE_SIZE);
         canvas.setOriginCenter();
-        canvas.setOriginBasedPosition(VIEWPORT_HALF_WIDTH, VIEWPORT_HALF_HEIGHT);
+        canvas.setOriginBasedPosition(VIEWPORT_SIZE.halfWidth, VIEWPORT_SIZE.halfHeight);
     }
 
     @Override

@@ -9,16 +9,13 @@ import static com.epicness.alejandria.showcase.constants.AdvancedSplitScreenCons
 import static com.epicness.alejandria.showcase.constants.AdvancedSplitScreenConstants.GRID_SIZE;
 import static com.epicness.alejandria.showcase.constants.AdvancedSplitScreenConstants.MAX_VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.AdvancedSplitScreenConstants.PLAYER_RADIUS;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.fundamentals.constants.ColorConstants.BLACK_50;
 import static com.epicness.fundamentals.constants.ColorConstants.DARK_GRASS;
 import static com.epicness.fundamentals.constants.ColorConstants.DIRT;
 import static com.epicness.fundamentals.constants.ColorConstants.GRASS;
 import static com.epicness.fundamentals.constants.ColorConstants.LIGHT_DIRT;
 import static com.epicness.fundamentals.constants.ColorConstants.LIGHT_GRASS;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_WIDTH;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
@@ -85,18 +82,18 @@ public class AdvancedSplitScreenDrawable implements ModuleDrawable {
 
     private void initMask(Sprite maskSprite) {
         mask = new SpritePlus(maskSprite);
-        mask.setOrigin(VIEWPORT_WIDTH, VIEWPORT_HEIGHT * 2f);
-        mask.setSize(VIEWPORT_WIDTH * 2f, VIEWPORT_HEIGHT * 2f);
-        mask.setOriginBasedPosition(VIEWPORT_HALF_WIDTH, VIEWPORT_HALF_HEIGHT);
+        mask.setOrigin(VIEWPORT_SIZE.width, VIEWPORT_SIZE.height * 2f);
+        mask.setSize(VIEWPORT_SIZE.width * 2f, VIEWPORT_SIZE.height * 2f);
+        mask.setOriginBasedPosition(VIEWPORT_SIZE.halfWidth, VIEWPORT_SIZE.halfHeight);
         mask.rotate(90f);
         mask.setColor(BLACK_50);
     }
 
     private void initDivider(Sprite dividerSprite) {
         divider = new SpritePlus(dividerSprite);
-        divider.setSize(VIEWPORT_WIDTH * 2f, DIVIDER_THICKNESS);
+        divider.setSize(VIEWPORT_SIZE.width * 2f, DIVIDER_THICKNESS);
         divider.setOriginCenter();
-        divider.setOriginBasedPosition(VIEWPORT_HALF_WIDTH, VIEWPORT_HALF_HEIGHT);
+        divider.setOriginBasedPosition(VIEWPORT_SIZE.halfWidth, VIEWPORT_SIZE.halfHeight);
         divider.setColor(BLACK);
     }
 

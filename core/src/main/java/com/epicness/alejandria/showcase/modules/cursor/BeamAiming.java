@@ -4,9 +4,8 @@ import static com.badlogic.gdx.Input.Keys.A;
 import static com.badlogic.gdx.Input.Keys.D;
 import static com.badlogic.gdx.Input.Keys.S;
 import static com.badlogic.gdx.Input.Keys.W;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.BeamAimingConstants.TRIANGLE_SPEED;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_WIDTH;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Vector2;
@@ -16,7 +15,7 @@ import com.epicness.fundamentals.utils.AngleUtils;
 
 public class BeamAiming extends Module<BeamAimingDrawable> {
 
-    private float lastCursorX = VIEWPORT_HALF_WIDTH, lastCursorY = VIEWPORT_HALF_HEIGHT;
+    private float lastCursorX = VIEWPORT_SIZE.halfWidth, lastCursorY = VIEWPORT_SIZE.halfHeight;
     private Vector2 beamCenter;
 
     public BeamAiming() {

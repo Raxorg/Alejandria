@@ -1,7 +1,6 @@
 package com.epicness.alejandria.showcase.modules.cursor;
 
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_WIDTH;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -17,11 +16,11 @@ public class PointAtCursorDrawable implements ModuleDrawable {
     public PointAtCursorDrawable(Sprite triangleSprite) {
         triangle1 = new SpritePlus(triangleSprite);
         triangle1.setOriginCenter();
-        triangle1.setOriginBasedPosition(VIEWPORT_HALF_WIDTH + 200f, VIEWPORT_HALF_HEIGHT);
+        triangle1.setOriginBasedPosition(VIEWPORT_SIZE.halfWidth + 200f, VIEWPORT_SIZE.halfHeight);
 
         triangle2 = new SpritePlus(triangleSprite);
         triangle2.setOriginCenter();
-        triangle2.setOriginBasedPosition(VIEWPORT_HALF_WIDTH - 200f, VIEWPORT_HALF_HEIGHT);
+        triangle2.setOriginBasedPosition(VIEWPORT_SIZE.halfWidth - 200f, VIEWPORT_SIZE.halfHeight);
         triangle2.useBilinearFilter();
     }
 

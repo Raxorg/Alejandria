@@ -1,13 +1,13 @@
 package com.epicness.alejandria.showcase.modules.audio;
 
 import static com.badlogic.gdx.graphics.Color.RED;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.AudioConstants.SOUNDBOARD_CELL_SIZE;
 import static com.epicness.alejandria.showcase.constants.AudioConstants.SOUNDBOARD_CIRCLE_RADIUS;
 import static com.epicness.alejandria.showcase.constants.AudioConstants.SOUNDBOARD_COLS;
 import static com.epicness.alejandria.showcase.constants.AudioConstants.SOUNDBOARD_ROWS;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_STRIPE_HEIGHT;
 import static com.epicness.fundamentals.constants.ColorConstants.LIGHT_DIRT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_WIDTH;
 
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -26,7 +26,7 @@ public class SoundPitchDrawable implements ModuleDrawable {
     public SoundPitchDrawable(Sprite cell) {
         grid = new DefaultCellGrid(cell, SOUNDBOARD_COLS, SOUNDBOARD_ROWS);
         grid.setCellSize(SOUNDBOARD_CELL_SIZE);
-        grid.translate(VIEWPORT_HALF_WIDTH - grid.getWidth() * 0.5f, SHOWCASE_STRIPE_HEIGHT * 2f);
+        grid.translate(VIEWPORT_SIZE.halfWidth - grid.getWidth() * 0.5f, SHOWCASE_STRIPE_HEIGHT * 2f);
         grid.setColor(LIGHT_DIRT);
 
         circles = new CirclePlus[SOUNDBOARD_ROWS];

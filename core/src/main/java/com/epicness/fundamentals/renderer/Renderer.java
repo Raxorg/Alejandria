@@ -1,8 +1,8 @@
 package com.epicness.fundamentals.renderer;
 
 import static com.epicness.fundamentals.assets.SharedAssetPaths.SPRITESNEAREST_ATLAS;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
+import static com.epicness.fundamentals.constants.SharedConstants.DEFAULT_VIEWPORT_HEIGHT;
+import static com.epicness.fundamentals.constants.SharedConstants.DEFAULT_VIEWPORT_WIDTH;
 
 import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -10,6 +10,7 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 import com.epicness.fundamentals.SharedScreen;
+import com.epicness.fundamentals.ViewportSize;
 import com.epicness.fundamentals.stuff.SharedStuff;
 import com.epicness.fundamentals.stuff.Stuff;
 import com.epicness.fundamentals.stuff.shapes.bidimensional.Drawable2D;
@@ -27,7 +28,7 @@ public abstract class Renderer<S extends Stuff<?>> {
     protected final ShapeDrawerPlus shapeDrawer;
 
     public Renderer() {
-        viewport = new ExtendViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+        viewport = new ExtendViewport(DEFAULT_VIEWPORT_WIDTH, DEFAULT_VIEWPORT_HEIGHT);
         spriteBatch = new SpriteBatch();
         shapeRenderer = new ShapeRendererPlus();
         shapeRenderer.setAutoShapeType(true);
@@ -80,6 +81,9 @@ public abstract class Renderer<S extends Stuff<?>> {
     // Structure
     public void setScreen(SharedScreen screen) {
         this.screen = screen;
+        ViewportSize size = screen.getViewportSize();
+        viewport.setMinWorldWidth(size.width);
+        viewport.setMinWorldHeight(size.height);
     }
 
     public void setSharedStuff(SharedStuff sharedStuff) {

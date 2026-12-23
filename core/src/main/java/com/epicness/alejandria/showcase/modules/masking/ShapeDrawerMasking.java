@@ -1,6 +1,6 @@
 package com.epicness.alejandria.showcase.modules.masking;
 
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 
 import com.epicness.alejandria.showcase.logic.Module;
 import com.epicness.fundamentals.stuff.shapes.bidimensional.CirclePlus;
@@ -24,7 +24,7 @@ public class ShapeDrawerMasking extends Module<ShapeDrawerMaskingDrawable> {
     @Override
     public void update(float delta) {
         CirclePlus mask = drawable.getMask();
-        if (mask.getCenterX() >= VIEWPORT_WIDTH - mask.getRadius()) {
+        if (mask.getCenterX() >= VIEWPORT_SIZE.width - mask.getRadius()) {
             goingLeft = true;
         } else if (mask.getCenterX() - mask.getRadius() <= 0f) {
             goingLeft = false;

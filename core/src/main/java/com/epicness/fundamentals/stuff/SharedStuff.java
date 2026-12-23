@@ -3,10 +3,9 @@ package com.epicness.fundamentals.stuff;
 import static com.badlogic.gdx.graphics.Color.BLACK;
 import static com.badlogic.gdx.graphics.Color.NAVY;
 import static com.epicness.fundamentals.constants.ColorConstants.BLACK_50;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
 
 import com.epicness.fundamentals.SharedScreen;
+import com.epicness.fundamentals.ViewportSize;
 import com.epicness.fundamentals.assets.SharedAssets;
 
 public class SharedStuff extends Stuff<SharedAssets> {
@@ -20,9 +19,10 @@ public class SharedStuff extends Stuff<SharedAssets> {
 
     @Override
     public void initializeStuff() {
+        ViewportSize size = screen.getViewportSize();
         animatedBackground = new AnimatedBackgroundDeluxe(
             0, 0,
-            VIEWPORT_WIDTH, VIEWPORT_HEIGHT,
+            size.width, size.height,
             NAVY.cpy(),
             assets.getWeirdShape(),
             assets.getPixel(),
@@ -35,7 +35,7 @@ public class SharedStuff extends Stuff<SharedAssets> {
         animatedBackground.setSpriteColor(BLACK_50.cpy());
 
         fader = new SpritePlus(assets.getPixel());
-        fader.setSize(VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+        fader.setSize(size.width, size.height);
         fader.setColor(BLACK.cpy());
     }
 

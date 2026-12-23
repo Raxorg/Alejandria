@@ -1,8 +1,7 @@
 package com.epicness.alejandria.showcase.modules.shaders;
 
 import static com.badlogic.gdx.graphics.Color.RED;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_WIDTH;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -21,7 +20,7 @@ public class InvertShaderDrawable implements ModuleDrawable {
     public InvertShaderDrawable(Sprite weirdShapeSprite, ShaderProgram invertShader) {
         weirdShape = new SpritePlus(weirdShapeSprite);
         weirdShape.setOriginCenter();
-        weirdShape.setOriginBasedPosition(VIEWPORT_HALF_WIDTH, VIEWPORT_HALF_HEIGHT);
+        weirdShape.setOriginBasedPosition(VIEWPORT_SIZE.halfWidth, VIEWPORT_SIZE.halfHeight);
         weirdShape.setColor(RED);
 
         ShaderProgram.pedantic = false;

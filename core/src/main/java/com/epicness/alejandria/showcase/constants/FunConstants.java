@@ -14,9 +14,9 @@ import static com.badlogic.gdx.graphics.Color.RED;
 import static com.badlogic.gdx.graphics.Color.ROYAL;
 import static com.badlogic.gdx.graphics.Color.WHITE;
 import static com.badlogic.gdx.graphics.Color.YELLOW;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_SIZE;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_STRIPE_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
 
 import com.badlogic.gdx.graphics.Color;
 
@@ -64,7 +64,7 @@ public class FunConstants {
     // Reactive Grid
     public static final int GRID_ROWS = 40;
     public static final float CELL_SIZE = SHOWCASE_SIZE / GRID_ROWS;
-    public static final int GRID_COLUMNS = (int) (VIEWPORT_WIDTH / CELL_SIZE);
+    public static final int GRID_COLUMNS = (int) (VIEWPORT_SIZE.width / CELL_SIZE);
     public static final float GRID_X = 0;
     public static final float GRID_Y = SHOWCASE_STRIPE_HEIGHT;
     public static final float GRID_COLOR_FADE_TIME = 3f;

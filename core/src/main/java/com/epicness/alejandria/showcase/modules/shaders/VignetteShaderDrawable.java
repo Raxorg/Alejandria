@@ -4,9 +4,8 @@ import static com.badlogic.gdx.graphics.Color.CHARTREUSE;
 import static com.badlogic.gdx.graphics.Color.CYAN;
 import static com.badlogic.gdx.graphics.Color.ORANGE;
 import static com.badlogic.gdx.graphics.Color.PURPLE;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.ShaderConstants.VIGNETTE_SQUARE_SIZE;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_WIDTH;
 
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -28,15 +27,15 @@ public class VignetteShaderDrawable implements ModuleDrawable {
         square1.setSize(VIGNETTE_SQUARE_SIZE);
         square1.setColor(ORANGE);
 
-        square2.setPosition(VIEWPORT_HALF_WIDTH, VIEWPORT_HALF_HEIGHT);
+        square2.setPosition(VIEWPORT_SIZE.halfWidth, VIEWPORT_SIZE.halfHeight);
         square2.setSize(VIGNETTE_SQUARE_SIZE);
         square2.setColor(PURPLE);
 
-        square3.setPosition(0f, VIEWPORT_HALF_HEIGHT);
+        square3.setPosition(0f, VIEWPORT_SIZE.halfHeight);
         square3.setSize(VIGNETTE_SQUARE_SIZE);
         square3.setColor(CHARTREUSE);
 
-        square4.setPosition(VIEWPORT_HALF_WIDTH, 0f);
+        square4.setPosition(VIEWPORT_SIZE.halfWidth, 0f);
         square4.setSize(VIGNETTE_SQUARE_SIZE);
         square4.setColor(CYAN);
     }

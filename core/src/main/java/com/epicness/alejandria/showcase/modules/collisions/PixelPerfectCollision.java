@@ -4,9 +4,9 @@ import static com.badlogic.gdx.Input.Keys.SPACE;
 import static com.badlogic.gdx.graphics.Color.BLUE;
 import static com.badlogic.gdx.graphics.Color.RED;
 import static com.badlogic.gdx.graphics.Color.WHITE;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_SIZE;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_Y;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
@@ -72,7 +72,7 @@ public class PixelPerfectCollision extends Module<PixelPerfectCollisionDrawable>
 
     private void randomizePosition(SpritePlus shape) {
         float size = shape.getWidth();
-        shape.setX(MathUtils.random(0f, VIEWPORT_WIDTH - size));
+        shape.setX(MathUtils.random(0f, VIEWPORT_SIZE.width - size));
         shape.setY(MathUtils.random(SHOWCASE_Y, SHOWCASE_Y + SHOWCASE_SIZE - size));
     }
 }

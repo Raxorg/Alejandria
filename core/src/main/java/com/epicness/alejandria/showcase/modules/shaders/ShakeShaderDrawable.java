@@ -1,7 +1,6 @@
 package com.epicness.alejandria.showcase.modules.shaders;
 
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_WIDTH;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -18,7 +17,7 @@ public class ShakeShaderDrawable implements ModuleDrawable {
     public ShakeShaderDrawable(Sprite weirdShapeSprite) {
         weirdShape = new SpritePlus(weirdShapeSprite);
         weirdShape.setOriginCenter();
-        weirdShape.setOriginBasedPosition(VIEWPORT_HALF_WIDTH, VIEWPORT_HALF_HEIGHT);
+        weirdShape.setOriginBasedPosition(VIEWPORT_SIZE.halfWidth, VIEWPORT_SIZE.halfHeight);
         weirdShape.setColor(Color.RED);
     }
 

@@ -3,12 +3,11 @@ package com.epicness.alejandria.showcase.modules.physics;
 import static com.badlogic.gdx.Input.Buttons.LEFT;
 import static com.badlogic.gdx.graphics.Color.BLACK;
 import static com.badlogic.gdx.physics.box2d.BodyDef.BodyType.DynamicBody;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.PhysicsConstants.CIRCLE_RADIUS;
 import static com.epicness.alejandria.showcase.constants.PhysicsConstants.PHYSICS_CIRCLE_RADIUS;
 import static com.epicness.alejandria.showcase.constants.PhysicsConstants.PHYSICS_SCALE_FACTOR;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.BASIC_COLORS;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_WIDTH;
 
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
@@ -38,7 +37,7 @@ public class BallPhysics extends Module<BallPhysicsDrawable> {
         circleBodies = drawable.getCircleBodies();
         circles = drawable.getCircles();
         circleAuxPosition = new Vector2();
-        touchDown(VIEWPORT_HALF_WIDTH, VIEWPORT_HALF_HEIGHT, LEFT);
+        touchDown(VIEWPORT_SIZE.halfWidth, VIEWPORT_SIZE.halfHeight, LEFT);
         return drawable;
     }
 

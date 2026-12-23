@@ -1,8 +1,8 @@
 package com.epicness.alejandria.showcase.modules.rendering;
 
 import static com.badlogic.gdx.Input.Keys.SPACE;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_BACKGROUND_COLOR;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
 
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.epicness.alejandria.showcase.logic.Module;
@@ -31,7 +31,7 @@ public class ManualScreenClear extends Module<ManualScreenClearDrawable> {
     @Override
     public void update(float delta) {
         weirdShape.translateX(delta * 150f);
-        if (weirdShape.getX() >= VIEWPORT_WIDTH) {
+        if (weirdShape.getX() >= VIEWPORT_SIZE.width) {
             weirdShape.setX(-weirdShape.getWidth());
         }
     }

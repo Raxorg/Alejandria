@@ -5,11 +5,8 @@ import static com.badlogic.gdx.graphics.Color.RED;
 import static com.badlogic.gdx.graphics.GL20.GL_ONE;
 import static com.badlogic.gdx.graphics.GL20.GL_ONE_MINUS_SRC_ALPHA;
 import static com.badlogic.gdx.graphics.GL20.GL_SRC_ALPHA;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.fundamentals.constants.ColorConstants.GRASS;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_WIDTH;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -41,21 +38,21 @@ public class FrameBufferExampleDrawable implements ModuleDrawable {
         sprite1 = new Sprite(glowSprite);
         sprite1.setScale(2f);
         sprite1.setOriginCenter();
-        sprite1.setOriginBasedPosition(VIEWPORT_HALF_WIDTH, VIEWPORT_HALF_HEIGHT);
+        sprite1.setOriginBasedPosition(VIEWPORT_SIZE.halfWidth, VIEWPORT_SIZE.halfHeight);
         sprite1.setColor(RED);
 
         sprite2 = new Sprite(glowSprite);
         sprite2.setScale(2f);
         sprite2.setOriginCenter();
-        sprite2.setOriginBasedPosition(VIEWPORT_HALF_WIDTH + 100f, VIEWPORT_HALF_HEIGHT);
+        sprite2.setOriginBasedPosition(VIEWPORT_SIZE.halfWidth + 100f, VIEWPORT_SIZE.halfHeight);
 
         bufferSprite = new Sprite();
-        bufferSprite.setSize(VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+        bufferSprite.setSize(VIEWPORT_SIZE.width, VIEWPORT_SIZE.height);
 
         projectionMatrix = new Matrix4();
 
         bufferCamera = new OrthographicCamera();
-        bufferCamera.setToOrtho(false, VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+        bufferCamera.setToOrtho(false, VIEWPORT_SIZE.width, VIEWPORT_SIZE.height);
     }
 
     @Override

@@ -1,5 +1,7 @@
 package com.epicness.alejandria;
 
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
+
 import com.badlogic.gdx.Game;
 import com.epicness.alejandria.interfacing.AlertSystem;
 import com.epicness.alejandria.interfacing.ModulePicker;
@@ -33,7 +35,7 @@ public class AlejandriaApp extends Game {
         assets.queueAssetLoading();
         assets.finishLoading();
         assets.initializeAssets();
-        new ShowcaseInitializer(assets).initialize(new SharedResources());
+        new ShowcaseInitializer(assets).initialize(new SharedResources(VIEWPORT_SIZE.width, VIEWPORT_SIZE.height));
     }
 
     public AlertSystem getAlertSystem() {

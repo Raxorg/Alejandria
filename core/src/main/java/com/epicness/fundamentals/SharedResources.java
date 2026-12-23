@@ -1,5 +1,7 @@
 package com.epicness.fundamentals;
 
+import static com.epicness.fundamentals.constants.SharedConstants.DEFAULT_VIEWPORT_SIZE;
+
 import com.badlogic.gdx.utils.Array;
 import com.epicness.fundamentals.assets.SharedAssets;
 import com.epicness.fundamentals.initializer.Initializer;
@@ -17,10 +19,18 @@ public class SharedResources {
     private final Array<Initializer<?, ?, ?, ?>> initializers;
 
     public SharedResources() {
+        this(DEFAULT_VIEWPORT_SIZE);
+    }
+
+    public SharedResources(float width, float height) {
+        this(new ViewportSize(width, height));
+    }
+
+    private SharedResources(ViewportSize viewportSize) {
         assets = new SharedAssets();
         input = new SharedInput();
         logic = new SharedLogic();
-        screen = new SharedScreen();
+        screen = new SharedScreen(viewportSize);
         stuff = new SharedStuff();
         initializers = new Array<>();
 

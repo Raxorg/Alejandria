@@ -2,6 +2,7 @@ package com.epicness.alejandria.showcase.modules.fun;
 
 import static com.badlogic.gdx.graphics.Color.BLACK;
 import static com.badlogic.gdx.graphics.Color.DARK_GRAY;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.FunConstants.CELL_SIZE;
 import static com.epicness.alejandria.showcase.constants.FunConstants.CIRCLE_RADIUS;
 import static com.epicness.alejandria.showcase.constants.FunConstants.COLOR_BOMB_SPAWN_RATE;
@@ -12,8 +13,6 @@ import static com.epicness.alejandria.showcase.constants.FunConstants.GRID_X;
 import static com.epicness.alejandria.showcase.constants.FunConstants.GRID_Y;
 import static com.epicness.alejandria.showcase.constants.FunConstants.MAX_CIRCLE_SPEED;
 import static com.epicness.alejandria.showcase.constants.FunConstants.MIN_CIRCLE_SPEED;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.MathUtils;
@@ -170,8 +169,8 @@ public class ReactiveGrid extends Module<ReactiveGridDrawable> {
         for (int i = 0; i < colorBalls.size; i++) {
             auxColorBall = colorBalls.get(i);
             auxColorBall.translate(auxColorBall.speed.x * delta, auxColorBall.speed.y * delta);
-            if (auxColorBall.getEndX() <= 0f || auxColorBall.getX() >= VIEWPORT_WIDTH
-                || auxColorBall.getEndY() <= 0f || auxColorBall.getY() >= VIEWPORT_HEIGHT) {
+            if (auxColorBall.getEndX() <= 0f || auxColorBall.getX() >= VIEWPORT_SIZE.width
+                || auxColorBall.getEndY() <= 0f || auxColorBall.getY() >= VIEWPORT_SIZE.height) {
                 colorBalls.removeValue(auxColorBall, true);
             }
             for (int j = 0; j < colorBombs.size; j++) {

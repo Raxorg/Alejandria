@@ -14,8 +14,7 @@ import static com.epicness.alejandria.showcase.constants.AdvancedSplitScreenCons
 import static com.epicness.alejandria.showcase.constants.AdvancedSplitScreenConstants.MAX_VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.AdvancedSplitScreenConstants.MIN_VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.AdvancedSplitScreenConstants.PLAYER_SPEED;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Camera;
@@ -44,8 +43,8 @@ public class AdvancedSplitScreen extends Module<AdvancedSplitScreenDrawable> {
         player2 = drawable.getPlayer2();
         camera1 = drawable.getCamera1();
         camera2 = drawable.getCamera2();
-        renderer.getViewport().setMaxWorldWidth(VIEWPORT_WIDTH);
-        renderer.getViewport().setMaxWorldHeight(VIEWPORT_HEIGHT);
+        renderer.getViewport().setMaxWorldWidth(VIEWPORT_SIZE.width);
+        renderer.getViewport().setMaxWorldHeight(VIEWPORT_SIZE.height);
         renderer.getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         return drawable;
     }

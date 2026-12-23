@@ -1,8 +1,7 @@
 package com.epicness.alejandria.showcase.modules.cursor;
 
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.BeamAimingConstants.BEAM_THICKNESS;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_WIDTH;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -19,13 +18,13 @@ public class BeamAimingDrawable implements ModuleDrawable {
     public BeamAimingDrawable(Sprite triangleSprite, Sprite beamSprite) {
         triangle = new SpritePlus(triangleSprite);
         triangle.setOriginCenter();
-        triangle.setOriginBasedPosition(VIEWPORT_HALF_WIDTH, VIEWPORT_HALF_HEIGHT);
+        triangle.setOriginBasedPosition(VIEWPORT_SIZE.halfWidth, VIEWPORT_SIZE.halfHeight);
         triangle.useBilinearFilter();
 
         beam = new SpritePlus(beamSprite);
         beam.setSize(BEAM_THICKNESS);
         beam.setOriginCenter();
-        beam.setOriginBasedPosition(VIEWPORT_HALF_WIDTH, VIEWPORT_HALF_HEIGHT);
+        beam.setOriginBasedPosition(VIEWPORT_SIZE.halfWidth, VIEWPORT_SIZE.halfHeight);
         beam.setColor(Color.BLUE);
     }
 

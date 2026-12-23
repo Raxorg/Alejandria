@@ -2,15 +2,13 @@ package com.epicness.alejandria.showcase.modules.rendering;
 
 import static com.badlogic.gdx.graphics.Color.BLACK;
 import static com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType.Filled;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.RenderingConstants.COILS;
 import static com.epicness.alejandria.showcase.constants.RenderingConstants.COLOR_STEPS;
 import static com.epicness.alejandria.showcase.constants.RenderingConstants.X_STEP;
 import static com.epicness.alejandria.showcase.constants.RenderingConstants.Y_STEP;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_SIZE;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_Y;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_WIDTH;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
 import static com.epicness.fundamentals.utils.ColorUtils.HSVtoRGB;
 
 import com.badlogic.gdx.graphics.Color;
@@ -43,8 +41,8 @@ public class ShapeRenderingDrawable implements ModuleDrawable {
         for (float i = 0; i < COLOR_STEPS; i++) {
             Color.argb8888ToColor(color, HSVtoRGB(i / COLOR_STEPS, 1, 1));
             shapeRenderer.rect(
-                VIEWPORT_HALF_WIDTH - 275,      // X
-                VIEWPORT_HALF_HEIGHT - 275,     // Y
+                VIEWPORT_SIZE.halfWidth - 275,      // X
+                VIEWPORT_SIZE.halfHeight - 275,     // Y
                 275, 275,                       // Origin
                 550, 550,                       // Size
                 1, 1,                           // Scale
@@ -59,8 +57,8 @@ public class ShapeRenderingDrawable implements ModuleDrawable {
 
             // Make this coil reach back to the outer coil
             point1.set(xOffset - X_STEP, yOffset + SHOWCASE_Y);
-            point2.set(VIEWPORT_WIDTH - xOffset, yOffset + SHOWCASE_Y);
-            point3.set(VIEWPORT_WIDTH - xOffset, SHOWCASE_SIZE - yOffset + SHOWCASE_Y);
+            point2.set(VIEWPORT_SIZE.width - xOffset, yOffset + SHOWCASE_Y);
+            point3.set(VIEWPORT_SIZE.width - xOffset, SHOWCASE_SIZE - yOffset + SHOWCASE_Y);
             point4.set(xOffset, SHOWCASE_SIZE - yOffset + SHOWCASE_Y);
             // Make this coil stop before connecting back to itself
             point5.set(xOffset, yOffset + Y_STEP + SHOWCASE_Y);

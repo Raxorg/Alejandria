@@ -2,8 +2,7 @@ package com.epicness.alejandria.showcase.modules.procedural;
 
 import static com.badlogic.gdx.graphics.Color.BLACK;
 import static com.badlogic.gdx.graphics.Color.CLEAR;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -23,7 +22,7 @@ public class LightningDrawable implements ModuleDrawable {
     public LightningDrawable(Sprite pixel) {
         bolts = new DelayedRemovalArray<>();
         flash = new Sprite(pixel);
-        flash.setSize(VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+        flash.setSize(VIEWPORT_SIZE.width, VIEWPORT_SIZE.height);
         flash.setColor(CLEAR);
     }
 

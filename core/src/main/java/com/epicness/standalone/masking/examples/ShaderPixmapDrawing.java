@@ -1,8 +1,5 @@
 package com.epicness.standalone.masking.examples;
 
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
-
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -65,7 +62,7 @@ public class ShaderPixmapDrawing extends Game {
 
         /* Let's use a camera for proper input handling. */
         camera = new OrthographicCamera();
-        camera.setToOrtho(false, VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+        camera.setToOrtho(false, 1000f, 1000f);
 
         /* Construct a simple SpriteBatch using our shader program. */
         spriteBatch = new SpriteBatch();

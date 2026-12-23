@@ -2,12 +2,11 @@ package com.epicness.alejandria.showcase.modules.masking;
 
 import static com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType.Filled;
 import static com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType.Line;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.MaskingConstants.CIRCLE_MASK_RADIUS;
 import static com.epicness.alejandria.showcase.constants.MaskingConstants.MASKED_CIRCLE_RADIUS;
 import static com.epicness.fundamentals.constants.ColorConstants.DARK_DIRT;
 import static com.epicness.fundamentals.constants.ColorConstants.DARK_GRASS;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_WIDTH;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
@@ -25,17 +24,17 @@ public class ShapeRendererMaskingDrawable implements ModuleDrawable {
 
     public ShapeRendererMaskingDrawable() {
         maskedCircle = new CirclePlus(MASKED_CIRCLE_RADIUS);
-        maskedCircle.setPosition(VIEWPORT_HALF_WIDTH - MASKED_CIRCLE_RADIUS, VIEWPORT_HALF_HEIGHT - MASKED_CIRCLE_RADIUS);
+        maskedCircle.setPosition(VIEWPORT_SIZE.halfWidth - MASKED_CIRCLE_RADIUS, VIEWPORT_SIZE.halfHeight - MASKED_CIRCLE_RADIUS);
         maskedCircle.setColor(DARK_DIRT);
 
         circleMask = new CirclePlus(CIRCLE_MASK_RADIUS);
-        circleMask.setPosition(VIEWPORT_HALF_WIDTH - CIRCLE_MASK_RADIUS, VIEWPORT_HALF_HEIGHT);
+        circleMask.setPosition(VIEWPORT_SIZE.halfWidth - CIRCLE_MASK_RADIUS, VIEWPORT_SIZE.halfHeight);
         circleMask.setColor(DARK_GRASS);
 
         triangleMask = new Triangle(
-            VIEWPORT_HALF_WIDTH - 200f, VIEWPORT_HALF_HEIGHT - 200f,
-            VIEWPORT_HALF_WIDTH, VIEWPORT_HALF_HEIGHT,
-            VIEWPORT_HALF_WIDTH + 200f, VIEWPORT_HALF_HEIGHT - 200f
+            VIEWPORT_SIZE.halfWidth - 200f, VIEWPORT_SIZE.halfHeight - 200f,
+            VIEWPORT_SIZE.halfWidth, VIEWPORT_SIZE.halfHeight,
+            VIEWPORT_SIZE.halfWidth + 200f, VIEWPORT_SIZE.halfHeight - 200f
         );
     }
 

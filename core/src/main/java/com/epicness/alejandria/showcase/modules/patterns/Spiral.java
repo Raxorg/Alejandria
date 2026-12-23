@@ -4,13 +4,12 @@ import static com.badlogic.gdx.Input.Keys.F;
 import static com.badlogic.gdx.Input.Keys.SPACE;
 import static com.badlogic.gdx.graphics.Color.WHITE;
 import static com.badlogic.gdx.math.MathUtils.PI2;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.PatternsConstants.CENTERED_CENTER_DISTANCE;
 import static com.epicness.alejandria.showcase.constants.PatternsConstants.CENTERED_OWN_CENTER_DISTANCE;
 import static com.epicness.alejandria.showcase.constants.PatternsConstants.UNCENTERED_CENTER_DISTANCE;
 import static com.epicness.alejandria.showcase.constants.PatternsConstants.UNCENTERED_OWN_CENTER_DISTANCE;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.BASIC_COLORS;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_WIDTH;
 
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.math.MathUtils;
@@ -55,8 +54,8 @@ public class Spiral extends Module<SpiralDrawable> {
         for (int i = 0; i < dots.length; i++) {
             dot = dots[i];
 
-            centerX = VIEWPORT_HALF_WIDTH + centerDistance * MathUtils.cos(PI2 * i / dots.length);
-            centerY = VIEWPORT_HALF_HEIGHT + centerDistance * MathUtils.sin(PI2 * i / dots.length);
+            centerX = VIEWPORT_SIZE.halfWidth + centerDistance * MathUtils.cos(PI2 * i / dots.length);
+            centerY = VIEWPORT_SIZE.halfHeight + centerDistance * MathUtils.sin(PI2 * i / dots.length);
 
             x = centerX + ownCenterDistance * MathUtils.cos(MathUtils.PI2 * (time * i / dots.length));
             y = centerY + ownCenterDistance * MathUtils.sin(MathUtils.PI2 * (time * i / dots.length));

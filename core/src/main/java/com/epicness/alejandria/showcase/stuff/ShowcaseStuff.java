@@ -1,5 +1,6 @@
 package com.epicness.alejandria.showcase.stuff;
 
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.GITHUB_BUTTON_X;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.INFO_BUTTON_X;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.NEXT_BUTTON_X;
@@ -7,8 +8,6 @@ import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWC
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_STRIPE_HEIGHT;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.TOP_STRIPE_Y;
 import static com.epicness.fundamentals.constants.ColorConstants.WHITE_25;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
 import static com.epicness.fundamentals.utils.TextUtils.copyOf;
 
 import com.epicness.alejandria.showcase.assets.ShowcaseAssets;
@@ -26,8 +25,8 @@ public class ShowcaseStuff extends Stuff<ShowcaseAssets> {
     @Override
     public void initializeStuff() {
         title = new SpritedText(sharedAssets.getPixel(), copyOf(sharedAssets.getPixelFont()));
-        title.setSize(VIEWPORT_WIDTH, SHOWCASE_STRIPE_HEIGHT);
-        title.setTextTargetWidth(VIEWPORT_WIDTH);
+        title.setSize(VIEWPORT_SIZE.width, SHOWCASE_STRIPE_HEIGHT);
+        title.setTextTargetWidth(VIEWPORT_SIZE.width);
         title.setY(TOP_STRIPE_Y);
         title.setBackgroundColor(WHITE_25);
         title.setFontScale(5f);
@@ -35,7 +34,7 @@ public class ShowcaseStuff extends Stuff<ShowcaseAssets> {
         showcase = new Showcase();
 
         bottomStripe = new SpritePlus(sharedAssets.getPixel());
-        bottomStripe.setSize(VIEWPORT_WIDTH, SHOWCASE_STRIPE_HEIGHT);
+        bottomStripe.setSize(VIEWPORT_SIZE.width, SHOWCASE_STRIPE_HEIGHT);
         bottomStripe.setColor(WHITE_25);
 
         previous = new SpritePlus(assets.getArrow());
@@ -57,8 +56,8 @@ public class ShowcaseStuff extends Stuff<ShowcaseAssets> {
         next.setX(NEXT_BUTTON_X);
 
         information = new SpritedText(sharedAssets.getPixel(), copyOf(sharedAssets.getPixelFont()));
-        information.setSize(VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
-        information.setTextTargetWidth(VIEWPORT_WIDTH * 0.9f);
+        information.setSize(VIEWPORT_SIZE.width, VIEWPORT_SIZE.height);
+        information.setTextTargetWidth(VIEWPORT_SIZE.width * 0.9f);
         information.setFontScale(5f);
     }
 

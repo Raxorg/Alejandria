@@ -2,6 +2,7 @@ package com.epicness.alejandria.showcase.modules.masking;
 
 import static com.badlogic.gdx.graphics.Color.RED;
 import static com.badlogic.gdx.graphics.Pixmap.Format.RGBA8888;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.alejandria.showcase.constants.MaskingConstants.EQUALS_X;
 import static com.epicness.alejandria.showcase.constants.MaskingConstants.EQUALS_Y;
 import static com.epicness.alejandria.showcase.constants.MaskingConstants.MASKED_SPRITE_X;
@@ -11,9 +12,6 @@ import static com.epicness.alejandria.showcase.constants.MaskingConstants.MASK_Y
 import static com.epicness.alejandria.showcase.constants.MaskingConstants.PLUS_X;
 import static com.epicness.alejandria.showcase.constants.MaskingConstants.PLUS_Y;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_BACKGROUND_COLOR;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HALF_WIDTH;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
@@ -57,11 +55,11 @@ public class AlphaMaskingDrawable implements ModuleDrawable {
 
         visibleMask = new Sprite(glow);
         visibleMask.setOriginCenter();
-        visibleMask.setOriginBasedPosition(VIEWPORT_HALF_WIDTH + mask.getWidth(), VIEWPORT_HEIGHT * 0.75f);
+        visibleMask.setOriginBasedPosition(VIEWPORT_SIZE.halfWidth + mask.getWidth(), VIEWPORT_SIZE.height * 0.75f);
 
         originalSprite = new Sprite(weirdShape);
         originalSprite.setOriginCenter();
-        originalSprite.setOriginBasedPosition(VIEWPORT_HALF_WIDTH - mask.getWidth(), VIEWPORT_HEIGHT * 0.75f);
+        originalSprite.setOriginBasedPosition(VIEWPORT_SIZE.halfWidth - mask.getWidth(), VIEWPORT_SIZE.height * 0.75f);
         originalSprite.setColor(RED);
 
         // Frame buffer is needed because normal rendering ignores or ruins blending commands
@@ -69,10 +67,10 @@ public class AlphaMaskingDrawable implements ModuleDrawable {
         projection = new Matrix4();
 
         bufferCamera = new OrthographicCamera();
-        bufferCamera.setToOrtho(false, VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+        bufferCamera.setToOrtho(false, VIEWPORT_SIZE.width, VIEWPORT_SIZE.height);
 
         bufferSprite = new Sprite();
-        bufferSprite.setSize(VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+        bufferSprite.setSize(VIEWPORT_SIZE.width, VIEWPORT_SIZE.height);
     }
 
     @Override

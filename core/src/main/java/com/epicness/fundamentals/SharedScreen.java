@@ -1,8 +1,5 @@
 package com.epicness.fundamentals;
 
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_HEIGHT;
-import static com.epicness.fundamentals.constants.SharedConstants.VIEWPORT_WIDTH;
-
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.epicness.fundamentals.logic.Logic;
@@ -14,13 +11,15 @@ public class SharedScreen extends ScreenAdapter {
     private Logic logic;
     private Renderer<?> renderer;
     // Screen related
+    private final ViewportSize viewportSize;
     private final OrthographicCamera dynamicCamera, staticCamera;
 
-    public SharedScreen() {
+    public SharedScreen(ViewportSize viewportSize) {
+        this.viewportSize = viewportSize;
         dynamicCamera = new OrthographicCamera();
-        dynamicCamera.setToOrtho(false, VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+        dynamicCamera.setToOrtho(false, viewportSize.width, viewportSize.height);
         staticCamera = new OrthographicCamera();
-        staticCamera.setToOrtho(false, VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+        staticCamera.setToOrtho(false, viewportSize.width, viewportSize.height);
     }
 
     @Override
@@ -38,6 +37,10 @@ public class SharedScreen extends ScreenAdapter {
     @Override
     public void pause() {
         logic.pause();
+    }
+
+    public ViewportSize getViewportSize() {
+        return viewportSize;
     }
 
     public OrthographicCamera getDynamicCamera() {
