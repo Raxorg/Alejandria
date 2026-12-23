@@ -8,9 +8,10 @@ import com.badlogic.gdx.assets.loaders.SynchronousAssetLoader;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
 import com.epicness.fundamentals.assets.Shader;
+import com.epicness.fundamentals.assets.loaders.ShaderLoader.ShaderParameter;
 
 @SuppressWarnings("rawtypes")
-public class ShaderLoader extends SynchronousAssetLoader<Shader, ShaderLoader.ShaderParameter> {
+public class ShaderLoader extends SynchronousAssetLoader<Shader, ShaderParameter> {
 
     public ShaderLoader(FileHandleResolver resolver) {
         super(resolver);

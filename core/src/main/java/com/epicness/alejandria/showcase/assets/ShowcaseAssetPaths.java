@@ -70,8 +70,8 @@ public class ShowcaseAssetPaths {
         ASSETS = new ArrayList<>();
         ASSETS.add(STICKMANRUN_SPRITE = new AssetDescriptor<>("alejandria/showcase/animations/stickmanRun.png", Sprite.class));
         ASSETS.add(STICKMANRUNFRAMES_ANIMATION = new AssetDescriptor<>("alejandria/showcase/animations/stickmanRunFrames.anim", Sprite[].class));
-        ASSETS.add(BALLBEEP_SOUND = new AssetDescriptor<>("alejandria/showcase/audios/ballBeep.sogg", Sound.class));
-        ASSETS.add(LOUDTHUNDER_SOUND = new AssetDescriptor<>("alejandria/showcase/audios/loudThunder.sogg", Sound.class));
+        ASSETS.add(BALLBEEP_SOUND = new AssetDescriptor<>("alejandria/showcase/audio/ballBeep.sogg", Sound.class));
+        ASSETS.add(LOUDTHUNDER_SOUND = new AssetDescriptor<>("alejandria/showcase/audio/loudThunder.sogg", Sound.class));
         ASSETS.add(GUN_SPRITE = new AssetDescriptor<>("alejandria/showcase/images/bullets/gun.png", Sprite.class));
         ASSETS.add(ARROW_SPRITE = new AssetDescriptor<>("alejandria/showcase/images/buttons/arrow.png", Sprite.class));
         ASSETS.add(GITHUB_SPRITE = new AssetDescriptor<>("alejandria/showcase/images/buttons/gitHub.png", Sprite.class));
