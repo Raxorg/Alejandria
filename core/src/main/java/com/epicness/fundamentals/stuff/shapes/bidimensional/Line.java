@@ -15,7 +15,7 @@ public class Line implements ShapeDrawable, Movable {
 
     private final Vector2 a, b;
     private float angleDeg;
-    public final float length;
+    private final float length;
     private final Color colorA, colorB;
     public float thickness;
 
@@ -58,6 +58,10 @@ public class Line implements ShapeDrawable, Movable {
 
     public Line(float x, float y, float length, float angle, boolean degrees) {
         this(x, y, length, angle, degrees, 5f, new Color(1f, 1f, 1f, 1f));
+    }
+
+    public Line(float x, float y, float length, Color color) {
+        this(x, y, length, 0f, true, 5f, color);
     }
 
     public Line(float length, float thickness, Color color) {
@@ -158,6 +162,10 @@ public class Line implements ShapeDrawable, Movable {
 
     public void setRotation(float degrees) {
         rotate(degrees - angleDeg);
+    }
+
+    public float getLength() {
+        return length;
     }
 
     public Color getColorA() {

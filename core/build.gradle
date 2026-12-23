@@ -5,4 +5,6 @@ dependencies {
   api "com.badlogicgames.gdx-controllers:gdx-controllers-core:$gdxControllersVersion"
   api "space.earlygrey:shapedrawer:$shapeDrawerVersion"
   api "com.badlogicgames.gdx:gdx-box2d:$gdxVersion"
+  api "com.crashinvaders.vfx:gdx-vfx-core:$gdxVfxCoreVersion"
+  api "com.crashinvaders.vfx:gdx-vfx-effects:$gdxVfxEffectsVersion"
 }

@@ -5,9 +5,9 @@ import com.badlogic.gdx.utils.Array;
 import com.epicness.fundamentals.stuff.interfaces.Buttonable;
 import com.epicness.fundamentals.stuff.interfaces.ColRowSupplier;
 import com.epicness.fundamentals.stuff.interfaces.Movable;
-import com.epicness.fundamentals.stuff.interfaces.SpriteDrawable;
+import com.epicness.fundamentals.stuff.interfaces.SpriteBatchDrawable;
 
-public class GenericGrid<T extends SpriteDrawable & Buttonable & Movable> {
+public class GenericGrid<T extends SpriteBatchDrawable & Buttonable & Movable> {
 
     public final int cols, rows;
     private final Array<Array<T>> cells;

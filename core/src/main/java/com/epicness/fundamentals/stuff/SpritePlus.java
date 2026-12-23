@@ -9,10 +9,10 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
 import com.epicness.fundamentals.stuff.interfaces.Buttonable;
-import com.epicness.fundamentals.stuff.interfaces.SpriteDrawable;
+import com.epicness.fundamentals.stuff.interfaces.SpriteBatchDrawable;
 import com.epicness.fundamentals.stuff.interfaces.Transformable;
 
-public class SpritePlus implements Buttonable, Transformable, SpriteDrawable {
+public class SpritePlus implements Buttonable, Transformable, SpriteBatchDrawable {
 
     private final Sprite sprite;
 

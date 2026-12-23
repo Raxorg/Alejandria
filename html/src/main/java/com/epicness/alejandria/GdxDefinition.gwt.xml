@@ -4,6 +4,9 @@
     <inherits name="com.badlogic.gdx.backends.gdx_backends_gwt" />
     <inherits name="com.badlogic.gdx.controllers.controllers-gwt" />
     <inherits name="com.badlogic.gdx.physics.box2d.box2d-gwt" />
+    <inherits name="com.crashinvaders.vfx.GdxVfxCore" />
+    <inherits name="com.crashinvaders.vfx.GdxVfxEffects" />
+    <inherits name="com.crashinvaders.vfx.GdxVfxGwt" />
     <inherits name="AlejandriaApp" />
     <inherits name="space.earlygrey.shapedrawer" />
     <entry-point class="com.epicness.alejandria.gwt.GwtLauncher" />

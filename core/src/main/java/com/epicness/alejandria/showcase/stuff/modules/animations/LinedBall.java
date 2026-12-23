@@ -26,8 +26,8 @@ public class LinedBall {
     public void draw(ShapeDrawerPlus shapeDrawer) {
         line.draw(shapeDrawer);
         shapeDrawer.filledCircle(
-            line.getPosition().x + line.length * MathUtils.cosDeg(line.getAngleDeg()),
-            line.getPosition().y + line.length * MathUtils.sinDeg(line.getAngleDeg()),
+            line.getPosition().x + line.getLength() * MathUtils.cosDeg(line.getAngleDeg()),
+            line.getPosition().y + line.getLength() * MathUtils.sinDeg(line.getAngleDeg()),
             radius,
             color
         );
@@ -54,6 +54,6 @@ public class LinedBall {
     }
 
     public float getLength() {
-        return line.length;
+        return line.getLength();
     }
 }

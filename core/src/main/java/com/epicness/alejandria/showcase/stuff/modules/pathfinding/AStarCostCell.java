@@ -9,9 +9,9 @@ import com.epicness.fundamentals.stuff.SpritedText;
 import com.epicness.fundamentals.stuff.Text;
 import com.epicness.fundamentals.stuff.interfaces.Buttonable;
 import com.epicness.fundamentals.stuff.interfaces.Movable;
-import com.epicness.fundamentals.stuff.interfaces.SpriteDrawable;
+import com.epicness.fundamentals.stuff.interfaces.SpriteBatchDrawable;
 
-public class AStarCostCell implements SpriteDrawable, Buttonable, Movable {
+public class AStarCostCell implements SpriteBatchDrawable, Buttonable, Movable {
 
     public final int col, row;
     private final SpritedText spritedText;

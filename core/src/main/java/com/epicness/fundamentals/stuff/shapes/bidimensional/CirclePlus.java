@@ -76,6 +76,10 @@ public class CirclePlus implements Transformable, Buttonable, ShapeDrawable {
         this(0f, 0f, radius, color);
     }
 
+    public CirclePlus(Color borderColor, Color fillColor) {
+        this(5f, borderColor, fillColor);
+    }
+
     public CirclePlus(Vector2 position) {
         this(position.x, position.y);
     }

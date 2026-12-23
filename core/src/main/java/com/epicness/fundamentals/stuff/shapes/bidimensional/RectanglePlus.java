@@ -10,6 +10,7 @@ import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
 import com.epicness.fundamentals.stuff.interfaces.Buttonable;
 import com.epicness.fundamentals.stuff.interfaces.ShapeDrawable;
 import com.epicness.fundamentals.stuff.interfaces.Transformable;
+import com.epicness.fundamentals.utils.CollisionUtils;
 
 public class RectanglePlus implements Buttonable, ShapeDrawable, Transformable {
 
@@ -97,6 +98,10 @@ public class RectanglePlus implements Buttonable, ShapeDrawable, Transformable {
 
     public boolean overlaps(RectanglePlus other) {
         return rectangle.overlaps(other.rectangle);
+    }
+
+    public boolean overlapsInclusive(RectanglePlus other) {
+        return CollisionUtils.overlapsInclusive(rectangle, other.rectangle);
     }
 
     public void drawFilled(ShapeDrawerPlus shapeDrawer) {
