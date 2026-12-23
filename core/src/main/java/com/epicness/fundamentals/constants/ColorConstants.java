@@ -18,6 +18,7 @@ public class ColorConstants {
     public static final Color LIBGDX_MATTE = new Color(0x252633ff);
     public static final Color NAVY_GRAY_50 = new Color(0.25f, 0.25f, 0.5f, 1f);
     public static final Color BETTER_PURPLE = new Color(0.5f, 0f, 1f, 1f);
+    public static final Color BETTER_ORANGE = new Color(1f, 0.5f, 0f, 1f);
 
     public static final Color DIRT = new Color(0xeea160ff);
     public static final Color LIGHT_DIRT = new Color(0xf4cca1ff);

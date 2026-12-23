@@ -1,14 +1,13 @@
 package com.epicness.fundamentals.constants;
 
 import com.badlogic.gdx.math.Vector2;
+import com.epicness.fundamentals.ViewportSize;
 
 public class SharedConstants {
 
-    // Default Extend Viewport
-    public static final float VIEWPORT_WIDTH = 1000f;
-    public static final float VIEWPORT_HEIGHT = 1000f;
-    public static final float VIEWPORT_HALF_WIDTH = VIEWPORT_WIDTH * 0.5f;
-    public static final float VIEWPORT_HALF_HEIGHT = VIEWPORT_HEIGHT * 0.5f;
+    public static final float DEFAULT_VIEWPORT_WIDTH = 800f;
+    public static final float DEFAULT_VIEWPORT_HEIGHT = 800f;
+    public static final ViewportSize DEFAULT_VIEWPORT_SIZE = new ViewportSize(DEFAULT_VIEWPORT_WIDTH, DEFAULT_VIEWPORT_HEIGHT);
 
     // Directions
     public static final Vector2[] COMPASS_DIRECTIONS = {
