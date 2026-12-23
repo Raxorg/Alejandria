@@ -58,7 +58,8 @@ public abstract class LogicHandler<G extends Game, A extends Assets, L extends L
         this.stuff = stuff;
     }
 
-    protected final <H extends LogicHandler<?, ?, ?, ?, ?>> H get(Class<H> handlerClass) {
+    @SuppressWarnings("rawtypes")
+    protected final <H extends LogicHandler> H get(Class<H> handlerClass) {
         return logic.get(handlerClass);
     }
 }
