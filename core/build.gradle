@@ -2,6 +2,7 @@
 
 dependencies {
   api "com.badlogicgames.gdx:gdx:$gdxVersion"
+  api "com.badlogicgames.gdx-controllers:gdx-controllers-core:$gdxControllersVersion"
   api "space.earlygrey:shapedrawer:$shapeDrawerVersion"
   api "com.badlogicgames.gdx:gdx-box2d:$gdxVersion"
 }
