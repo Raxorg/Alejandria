@@ -2,12 +2,11 @@ package com.epicness.fundamentals.stuff.shapes.tridimensional.cuboid;
 
 import com.badlogic.gdx.graphics.g3d.Material;
 import com.epicness.fundamentals.constants.Constants3D;
-import com.epicness.fundamentals.stuff.shapes.tridimensional.ModelProperties;
+import com.epicness.fundamentals.stuff.shapes.tridimensional.model.ModelProperties;
 
 public class CuboidProperties extends ModelProperties {
 
     public final float width, height, depth;
-
 
     public CuboidProperties(float width, float height, float depth, Material material, long attributes) {
         super(material, attributes);

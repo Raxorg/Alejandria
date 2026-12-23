@@ -1,12 +1,10 @@
 package com.epicness.fundamentals.stuff.shapes.tridimensional;
 
-import static com.badlogic.gdx.graphics.Color.CLEAR;
 import static com.badlogic.gdx.graphics.GL20.GL_ONE;
 import static com.badlogic.gdx.graphics.GL20.GL_ONE_MINUS_SRC_ALPHA;
 import static com.badlogic.gdx.graphics.GL20.GL_SRC_ALPHA;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -24,29 +22,33 @@ public class Screen3D<S extends Shape3D<?, ?>> {
     private final FrameBuffer frameBuffer;
     private final Sprite bufferSprite;
     private Drawable2D drawable2D;
-    private boolean flipX;
+    private final Color clearColor;
 
-    public Screen3D(S shape, float offsetX2D, float offsetY2D, float cameraWidth, float cameraHeight, Drawable2D drawable2D) {
+    public Screen3D(S shape, float offsetX2D, float offsetY2D, float surfaceWidth, float surfaceHeight, Drawable2D drawable2D) {
         this.shape = shape;
         this.offsetX2D = offsetX2D;
         this.offsetY2D = offsetY2D;
-        this.cameraX = offsetX2D + cameraWidth * 0.5f;
-        this.cameraY = offsetY2D + cameraHeight * 0.5f;
-        frameBuffer = new FrameBuffer(Pixmap.Format.RGBA8888, Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), false);
+        this.cameraX = offsetX2D + surfaceWidth * 0.5f;
+        this.cameraY = offsetY2D + surfaceHeight * 0.5f;
+        frameBuffer = new FrameBuffer(Pixmap.Format.RGBA8888, (int) surfaceWidth, (int) surfaceHeight, false);
         bufferSprite = new Sprite();
-        bufferSprite.setSize(cameraWidth, cameraHeight);
+        bufferSprite.setSize(surfaceWidth, surfaceHeight);
+        bufferSprite.setRegion(frameBuffer.getColorBufferTexture()); // Resets UVs
+        bufferSprite.setFlip(false, true); // Affects UVs
+        shape.setSprite(bufferSprite); // Captures final UVs
         this.drawable2D = drawable2D;
+        clearColor = new Color();
     }
 
-    public Screen3D(S shape, float offsetX2D, float offsetY2D, float cameraWidth, float cameraHeight) {
-        this(shape, offsetX2D, offsetY2D, cameraWidth, cameraHeight, null);
+    public Screen3D(S shape, float offsetX2D, float offsetY2D, float surfaceWidth, float surfaceHeight) {
+        this(shape, offsetX2D, offsetY2D, surfaceWidth, surfaceHeight, null);
     }
 
     public final void draw2D(SpriteBatch spriteBatch, ShapeDrawerPlus shapeDrawer, OrthographicCamera camera) {
         begin(spriteBatch, shapeDrawer, camera);
         spriteBatch.setBlendFunctionSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE);
         drawable2D.draw(spriteBatch, shapeDrawer);
-        spriteBatch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
+        spriteBatch.setBlendFunction(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         end(spriteBatch);
     }
 
@@ -57,17 +59,13 @@ public class Screen3D<S extends Shape3D<?, ?>> {
         spriteBatch.setProjectionMatrix(camera.combined);
         shapeDrawer.update();
         // Render to frame buffer
-        frameBuffer.bind();
-        ScreenUtils.clear(CLEAR);
+        frameBuffer.begin();
+        ScreenUtils.clear(clearColor);
     }
 
     private void end(SpriteBatch spriteBatch) {
         spriteBatch.flush();
         frameBuffer.end();
-        // Set the frame buffer's texture as the decal's texture
-        bufferSprite.setRegion(frameBuffer.getColorBufferTexture());
-        bufferSprite.flip(flipX, true);
-        shape.setSprite(bufferSprite);
     }
 
     public final void draw3D(ModelBatch modelBatch) {
@@ -86,7 +84,16 @@ public class Screen3D<S extends Shape3D<?, ?>> {
         this.drawable2D = drawable2D;
     }
 
+    public boolean isFlipX() {
+        return bufferSprite.isFlipX();
+    }
+
     public void setFlipX(boolean flipX) {
-        this.flipX = flipX;
+        bufferSprite.setFlip(flipX, bufferSprite.isFlipY());
+        shape.setSprite(bufferSprite); // Updates UVs on the material
+    }
+
+    public void setClearColor(Color color) {
+        clearColor.set(color);
     }
 }
