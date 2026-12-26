@@ -12,8 +12,6 @@ import com.epicness.fundamentals.stuff.shapes.tridimensional.Line3D;
 import com.epicness.fundamentals.stuff.shapes.tridimensional.Screen3D;
 import com.epicness.fundamentals.stuff.shapes.tridimensional.Shape3D;
 import com.epicness.fundamentals.stuff.shapes.tridimensional.WireframeCube;
-import com.epicness.fundamentals.stuff.shapes.tridimensional.cylinder.Cylinder;
-import com.epicness.fundamentals.stuff.shapes.tridimensional.plane.Plane;
 
 public class CollisionUtils {
 
@@ -23,6 +21,14 @@ public class CollisionUtils {
 
     public static boolean overlapsInclusive(Rectangle a, Rectangle b) {
         return overlapsInclusive(a.x, a.y, a.width, a.height, b);
+    }
+
+    public static boolean overlaps(CirclePlus a, CirclePlus b) {
+        float dx = a.getCenterX() - b.getCenterX();
+        float dy = a.getCenterY() - b.getCenterY();
+        float distance = dx * dx + dy * dy;
+        float radiusSum = a.getRadius() + b.getRadius();
+        return distance < radiusSum * radiusSum;
     }
 
     public static boolean intersects(Ray ray, Shape3D<?, ?> shape, Vector3 intersection) {
