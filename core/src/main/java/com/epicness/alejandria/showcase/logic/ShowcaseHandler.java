@@ -6,14 +6,15 @@ import static com.badlogic.gdx.Input.Keys.I;
 import static com.badlogic.gdx.Input.Keys.LEFT;
 import static com.badlogic.gdx.Input.Keys.RIGHT;
 import static com.badlogic.gdx.graphics.Color.CHARTREUSE;
+import static com.badlogic.gdx.graphics.Color.CLEAR;
 import static com.badlogic.gdx.graphics.Color.WHITE;
+import static com.epicness.alejandria.showcase.constants.AlejandriaConstants.VIEWPORT_SIZE;
 import static com.epicness.fundamentals.constants.ColorConstants.BLACK_75;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Color;
 import com.epicness.fundamentals.logic.LogicHandler;
 import com.epicness.fundamentals.stuff.SpritePlus;
-import com.epicness.fundamentals.stuff.SpritedText;
+import com.epicness.fundamentals.stuff.Text;
 import com.epicness.fundamentals.utils.OSUtils;
 
 import java.util.ArrayList;
@@ -26,7 +27,8 @@ public class ShowcaseHandler extends ShowcaseLogicHandler {
     private boolean showingInformation;
     public static boolean debug;
     // Stuff
-    private SpritePlus previous, gitHub, info, next;
+    private SpritePlus previous, gitHub, info, next, informationBackground;
+    private Text informationText;
 
     @Override
     public void init() {
@@ -36,6 +38,8 @@ public class ShowcaseHandler extends ShowcaseLogicHandler {
         gitHub = stuff.getGitHubButton();
         info = stuff.getInfoButton();
         next = stuff.getNext();
+        informationBackground = stuff.getInformationBackground();
+        informationText = stuff.getInformationText();
 
         modules = new ArrayList<>();
         for (int i = 0; i < logic.getHandlers().size(); i++) {
@@ -57,6 +61,10 @@ public class ShowcaseHandler extends ShowcaseLogicHandler {
     @Override
     public void resize(int width, int height) {
         currentModule.resize(width, height);
+        float worldWidth = renderer.getViewport().getWorldWidth();
+        float worldHeight = renderer.getViewport().getWorldHeight();
+        informationBackground.setPosition(VIEWPORT_SIZE.halfWidth - worldWidth * 0.5f, VIEWPORT_SIZE.halfHeight - worldHeight * 0.5f);
+        informationBackground.setSize(worldWidth, worldHeight);
     }
 
     @Override
@@ -115,8 +123,9 @@ public class ShowcaseHandler extends ShowcaseLogicHandler {
         currentModule = modules.get(index);
         stuff.getShowcase().setModuleDrawable(currentModule.setupModule());
         stuff.getTitle().setText(currentModule.title);
-        stuff.getInformation().setText(currentModule.information);
-        if (OSUtils.isHTML() && updateURL) get(URLHandler.class).updateURL(currentModule.getClass().getName());
+        informationText.setText(currentModule.information);
+        if (OSUtils.isHTML() && updateURL)
+            get(URLHandler.class).updateURL(currentModule.getClass().getName());
         hideInformation();
     }
 
@@ -137,20 +146,14 @@ public class ShowcaseHandler extends ShowcaseLogicHandler {
     }
 
     private void showInformation() {
-        SpritedText information = stuff.getInformation();
-        if (information.getBackgroundColor().equals(BLACK_75)) {
-            hideInformation();
-            return;
-        }
-        information.setBackgroundColor(BLACK_75);
-        information.setTextColor(WHITE);
+        informationBackground.setColor(BLACK_75);
+        informationText.setColor(WHITE);
         showingInformation = true;
     }
 
     private void hideInformation() {
-        SpritedText information = stuff.getInformation();
-        information.setBackgroundColor(Color.CLEAR);
-        information.setTextColor(Color.CLEAR);
+        informationBackground.setColor(CLEAR);
+        informationText.setColor(CLEAR);
         showingInformation = false;
     }
 

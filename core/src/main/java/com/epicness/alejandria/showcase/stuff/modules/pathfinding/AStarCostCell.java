@@ -20,14 +20,17 @@ public class AStarCostCell implements SpriteBatchDrawable, Buttonable, Movable {
     public AStarCostCell previousCell;
     public boolean enabled;
 
-    public AStarCostCell(int col, int row, Sprite pixel, BitmapFont font, BitmapFont smallerFont) {
+    public AStarCostCell(int col, int row, Sprite pixel, BitmapFont font) {
         this.col = col;
         this.row = row;
         spritedText = new SpritedText(pixel, font);
+        spritedText.setFontScale(0.8f);
         spritedText.setText("F");
-        gCostText = new Text(smallerFont);
+        gCostText = new Text(font);
+        gCostText.setScale(0.4f);
         gCostText.setText("G");
-        hCostText = new Text(smallerFont);
+        hCostText = new Text(font);
+        hCostText.setScale(0.4f);
         hCostText.setText("H");
         enabled = true;
     }
@@ -80,7 +83,7 @@ public class AStarCostCell implements SpriteBatchDrawable, Buttonable, Movable {
 
     private void updateCostPositions() {
         gCostText.setPosition(getX() + spritedText.getWidth() * 0.05f, getY() + spritedText.getHeight() * 0.95f);
-        hCostText.setX(getX() + spritedText.getWidth() * 0.95f - hCostText.getPlainWidth());
+        hCostText.setX(getX() + spritedText.getWidth() * 0.95f - hCostText.getWidth());
         hCostText.setY(getY() + hCostText.getHeight() + spritedText.getHeight() * 0.05f);
     }
 

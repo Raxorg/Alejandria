@@ -7,6 +7,7 @@ import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.NEXT_
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_BUTTON_SIZE;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_STRIPE_HEIGHT;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.TOP_STRIPE_Y;
+import static com.epicness.fundamentals.constants.ColorConstants.BLACK_75;
 import static com.epicness.fundamentals.constants.ColorConstants.WHITE_25;
 import static com.epicness.fundamentals.utils.TextUtils.copyOf;
 
@@ -14,13 +15,15 @@ import com.epicness.alejandria.showcase.assets.ShowcaseAssets;
 import com.epicness.fundamentals.stuff.SpritePlus;
 import com.epicness.fundamentals.stuff.SpritedText;
 import com.epicness.fundamentals.stuff.Stuff;
+import com.epicness.fundamentals.stuff.Text;
 
 public class ShowcaseStuff extends Stuff<ShowcaseAssets> {
 
     private SpritedText title;
     private Showcase showcase;
     private SpritePlus bottomStripe, previous, gitHubButton, infoButton, next;
-    private SpritedText information;
+    private SpritePlus informationBackground;
+    private Text informationText;
 
     @Override
     public void initializeStuff() {
@@ -55,10 +58,16 @@ public class ShowcaseStuff extends Stuff<ShowcaseAssets> {
         next.setSize(SHOWCASE_BUTTON_SIZE);
         next.setX(NEXT_BUTTON_X);
 
-        information = new SpritedText(sharedAssets.getPixel(), copyOf(sharedAssets.getPixelFont()));
-        information.setSize(VIEWPORT_SIZE.width, VIEWPORT_SIZE.height);
-        information.setTextTargetWidth(VIEWPORT_SIZE.width * 0.9f);
-        information.setFontScale(5f);
+        informationBackground = new SpritePlus(sharedAssets.getPixel());
+        informationBackground.setColor(BLACK_75);
+
+        informationText = new Text(copyOf(sharedAssets.getPixelFont()));
+        informationText.setTargetWidth(VIEWPORT_SIZE.width * 0.9f);
+        informationText.hAlignCenter();
+        informationText.setVerticallyCentered(true);
+        informationText.setScale(3.5f);
+        informationText.setWrap(true);
+        informationText.setPosition(VIEWPORT_SIZE.width * 0.05f, VIEWPORT_SIZE.halfHeight);
     }
 
     public SpritedText getTitle() {
@@ -89,7 +98,11 @@ public class ShowcaseStuff extends Stuff<ShowcaseAssets> {
         return next;
     }
 
-    public SpritedText getInformation() {
-        return information;
+    public SpritePlus getInformationBackground() {
+        return informationBackground;
+    }
+
+    public Text getInformationText() {
+        return informationText;
     }
 }

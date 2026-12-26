@@ -18,7 +18,7 @@ public class TextManipulationDrawable implements ModuleDrawable {
         text = new Text(font);
         text.setText(TEXT_MANIPULATION_BASE_TEXT);
         text.setY(VIEWPORT_SIZE.halfHeight);
-        text.setWidth(VIEWPORT_SIZE.width);
+        text.setTargetWidth(VIEWPORT_SIZE.width);
         text.hAlignCenter();
         text.setVerticallyCentered(true);
         text.setScale(5f);

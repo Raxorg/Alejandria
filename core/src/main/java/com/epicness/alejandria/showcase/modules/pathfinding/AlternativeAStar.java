@@ -84,7 +84,7 @@ public class AlternativeAStar extends Module<AlternativeAStarDrawable> {
         startCell.fCost = startCell.gCost + startCell.hCost;
         startCell.setCosts(startCell.gCost, startCell.hCost, startCell.fCost);
 
-        while (openList.size() > 0) {
+        while (!openList.isEmpty()) {
             AStarCostCell currentCell = getLowestFCostCell(openList);
             if (currentCell == endCell) {
                 return calculatePath(endCell);

@@ -5,7 +5,6 @@ import static com.epicness.alejandria.showcase.constants.AStarConstants.CM_A_STA
 import static com.epicness.alejandria.showcase.constants.AStarConstants.CM_A_STAR_GRID_ROWS;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_STRIPE_HEIGHT;
 import static com.epicness.fundamentals.constants.ColorConstants.DARK_DIRT;
-import static com.epicness.fundamentals.utils.TextUtils.copyOf;
 
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -21,12 +20,9 @@ public class AlternativeAStarDrawable implements ModuleDrawable {
     private final GenericGrid<AStarCostCell> grid;
 
     public AlternativeAStarDrawable(Sprite square32, BitmapFont font) {
-        font.getData().setScale(0.8f);
-        BitmapFont smallerFont = copyOf(font);
-        smallerFont.getData().setScale(0.4f);
         grid = new GenericGrid<>(
             CM_A_STAR_GRID_COLUMNS, CM_A_STAR_GRID_ROWS,
-            (col, row) -> new AStarCostCell(col, row, square32, font, smallerFont)
+            (col, row) -> new AStarCostCell(col, row, square32, font)
         );
         for (int c = 0; c < grid.cols; c++) {
             for (int r = 0; r < grid.rows; r++) {

@@ -28,7 +28,8 @@ public class ShowcaseRenderer extends Renderer<ShowcaseStuff> {
         stuff.getGitHubButton().draw(spriteBatch);
         stuff.getInfoButton().draw(spriteBatch);
         stuff.getNext().draw(spriteBatch);
-        stuff.getInformation().draw(spriteBatch);
+        stuff.getInformationBackground().draw(spriteBatch);
+        stuff.getInformationText().draw(spriteBatch);
         spriteBatch.end();
 
         if (debug) renderDebug();

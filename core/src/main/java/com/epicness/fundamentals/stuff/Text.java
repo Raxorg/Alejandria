@@ -74,6 +74,10 @@ public class Text implements Buttonable, SpriteBatchDrawable, Movable {
         );
     }
 
+    public void drawDebug(ShapeDrawerPlus shapeDrawer) {
+        drawDebug(null, shapeDrawer);
+    }
+
     @Override
     public boolean contains(float x, float y) {
         float textX = bounds.x + xOffset;

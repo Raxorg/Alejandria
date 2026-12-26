@@ -39,13 +39,13 @@ public class SpritePlus implements Buttonable, SpriteBatchDrawable, Transformabl
         sprite.draw(spriteBatch);
     }
 
-    public void drawDebug(ShapeDrawerPlus shapeDrawer) {
-        drawDebug(null, shapeDrawer);
-    }
-
     @Override
     public void drawDebug(SpriteBatch spriteBatch, ShapeDrawerPlus shapeDrawer) {
         shapeDrawer.rectangle(getBoundingRectangle(), debugThickness);
+    }
+
+    public void drawDebug(ShapeDrawerPlus shapeDrawer) {
+        drawDebug(null, shapeDrawer);
     }
 
     @Override

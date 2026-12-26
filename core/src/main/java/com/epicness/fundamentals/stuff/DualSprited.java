@@ -42,6 +42,10 @@ public class DualSprited implements Buttonable, SpriteBatchDrawable, Transformab
         shapeDrawer.rectangle(foreground.getBoundingRectangle());
     }
 
+    public void drawDebug(ShapeDrawerPlus shapeDrawer) {
+        drawDebug(null, shapeDrawer);
+    }
+
     @Override
     public boolean contains(float x, float y) {
         return backgroundButtonable

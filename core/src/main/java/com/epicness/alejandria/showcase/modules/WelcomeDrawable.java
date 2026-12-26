@@ -37,7 +37,7 @@ public class WelcomeDrawable implements ModuleDrawable {
 
         authorText = new Text(pixelFont);
         authorText.setVerticallyCentered(true);
-        authorText.setWidth(VIEWPORT_SIZE.width);
+        authorText.setTargetWidth(VIEWPORT_SIZE.width);
         authorText.hAlignCenter();
         authorText.setY(SHOWCASE_STRIPE_HEIGHT * 1.5f);
         authorText.setText("By Luis \"Groxar\" Frontanilla");
