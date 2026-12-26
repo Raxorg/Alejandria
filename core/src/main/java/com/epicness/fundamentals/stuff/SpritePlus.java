@@ -12,9 +12,10 @@ import com.epicness.fundamentals.stuff.interfaces.Buttonable;
 import com.epicness.fundamentals.stuff.interfaces.SpriteBatchDrawable;
 import com.epicness.fundamentals.stuff.interfaces.Transformable;
 
-public class SpritePlus implements Buttonable, Transformable, SpriteBatchDrawable {
+public class SpritePlus implements Buttonable, SpriteBatchDrawable, Transformable {
 
     private final Sprite sprite;
+    public float debugThickness = 1.5f;
 
     public SpritePlus(Sprite sprite) {
         this.sprite = new Sprite(sprite);
@@ -22,6 +23,15 @@ public class SpritePlus implements Buttonable, Transformable, SpriteBatchDrawabl
 
     public void setSprite(Sprite sprite) {
         this.sprite.setRegion(sprite);
+    }
+
+    @Override
+    public boolean contains(float x, float y) {
+        return getBoundingRectangle().contains(x, y);
+    }
+
+    public Rectangle getBoundingRectangle() {
+        return sprite.getBoundingRectangle();
     }
 
     @Override
@@ -35,16 +45,7 @@ public class SpritePlus implements Buttonable, Transformable, SpriteBatchDrawabl
 
     @Override
     public void drawDebug(SpriteBatch spriteBatch, ShapeDrawerPlus shapeDrawer) {
-        shapeDrawer.rectangle(getBoundingRectangle());
-    }
-
-    @Override
-    public boolean contains(float x, float y) {
-        return getBoundingRectangle().contains(x, y);
-    }
-
-    public Rectangle getBoundingRectangle() {
-        return sprite.getBoundingRectangle();
+        shapeDrawer.rectangle(getBoundingRectangle(), debugThickness);
     }
 
     @Override
@@ -97,6 +98,10 @@ public class SpritePlus implements Buttonable, Transformable, SpriteBatchDrawabl
         sprite.rotate(degrees);
     }
 
+    public void setOriginBasedX(float x) {
+        sprite.setOriginBasedPosition(x, getOriginBasedY());
+    }
+
     public void setOriginBasedPosition(float x, float y) {
         sprite.setOriginBasedPosition(x, y);
     }
@@ -119,6 +124,14 @@ public class SpritePlus implements Buttonable, Transformable, SpriteBatchDrawabl
 
     public Vector2 getOriginBasedCenter(Vector2 result) {
         return result.set(getOriginBasedX(), getOriginBasedY());
+    }
+
+    public float getScaleX() {
+        return sprite.getScaleX();
+    }
+
+    public float getScaleY() {
+        return sprite.getScaleY();
     }
 
     public Vector2 getScale(Vector2 result) {
@@ -187,6 +200,10 @@ public class SpritePlus implements Buttonable, Transformable, SpriteBatchDrawabl
 
     public void setColor(Color color) {
         sprite.setColor(color);
+    }
+
+    public void setColor(float r, float g, float b, float a) {
+        sprite.setColor(r, g, b, a);
     }
 
     public void useBilinearFilter() {

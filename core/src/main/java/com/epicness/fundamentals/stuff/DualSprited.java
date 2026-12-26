@@ -8,9 +8,10 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
 import com.epicness.fundamentals.stuff.interfaces.Buttonable;
+import com.epicness.fundamentals.stuff.interfaces.SpriteBatchDrawable;
 import com.epicness.fundamentals.stuff.interfaces.Transformable;
 
-public class DualSprited implements Buttonable, Transformable {
+public class DualSprited implements Buttonable, SpriteBatchDrawable, Transformable {
 
     protected final Sprite background, foreground;
     private boolean backgroundButtonable;
@@ -29,12 +30,14 @@ public class DualSprited implements Buttonable, Transformable {
         foreground.draw(spriteBatch);
     }
 
+    @Override
     public void draw(SpriteBatch spriteBatch) {
         drawBackground(spriteBatch);
         drawForeground(spriteBatch);
     }
 
-    public void drawDebug(ShapeDrawerPlus shapeDrawer) {
+    @Override
+    public void drawDebug(SpriteBatch spriteBatch, ShapeDrawerPlus shapeDrawer) {
         shapeDrawer.rectangle(background.getBoundingRectangle());
         shapeDrawer.rectangle(foreground.getBoundingRectangle());
     }
@@ -102,6 +105,10 @@ public class DualSprited implements Buttonable, Transformable {
 
     @Override
     public float getWidth() {
+        if (background.getWidth() != foreground.getWidth())
+            throw new UnsupportedOperationException(
+                "Can't determine which width to return, get it from the individual components"
+            );
         return background.getWidth();
     }
 
@@ -141,13 +148,22 @@ public class DualSprited implements Buttonable, Transformable {
         rotateForeground(degrees);
     }
 
+    public void setOriginBasedX(float x) {
+        background.setOriginBasedPosition(x, background.getY() + background.getOriginY());
+        foreground.setOriginBasedPosition(x, foreground.getY() + foreground.getOriginY());
+    }
+
+    public void setBackgroundOriginBasedPosition(float x, float y) {
+        background.setOriginBasedPosition(x, y);
+    }
+
     public void setForegroundOriginBasedPosition(float x, float y) {
         foreground.setOriginBasedPosition(x, y);
     }
 
     public void setOriginBasedPosition(float x, float y) {
-        background.setOriginBasedPosition(x, y);
-        foreground.setOriginBasedPosition(x, y);
+        setBackgroundOriginBasedPosition(x, y);
+        setForegroundOriginBasedPosition(x, y);
     }
 
     public void setOriginBasedPosition(Vector2 position) {
@@ -211,6 +227,16 @@ public class DualSprited implements Buttonable, Transformable {
         setForegroundScale(scale);
     }
 
+    public void setOriginX(float x) {
+        background.setOrigin(x, background.getOriginY());
+        foreground.setOrigin(x, foreground.getOriginY());
+    }
+
+    public void setOriginY(float y) {
+        background.setOrigin(background.getOriginX(), y);
+        foreground.setOrigin(foreground.getOriginX(), y);
+    }
+
     public void setOrigin(float x, float y) {
         background.setOrigin(x, y);
         foreground.setOrigin(x, y);
@@ -255,12 +281,20 @@ public class DualSprited implements Buttonable, Transformable {
         background.setColor(r, g, b, a);
     }
 
+    public void setBackgroundAlpha(float alpha) {
+        background.setAlpha(alpha);
+    }
+
     public void setForegroundColor(Color color) {
         foreground.setColor(color);
     }
 
     public void setForegroundColor(float r, float g, float b, float a) {
         foreground.setColor(r, g, b, a);
+    }
+
+    public void setForegroundAlpha(float alpha) {
+        foreground.setAlpha(alpha);
     }
 
     public void setColor(Color color) {

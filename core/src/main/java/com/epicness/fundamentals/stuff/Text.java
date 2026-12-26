@@ -1,33 +1,36 @@
 package com.epicness.fundamentals.stuff;
 
+import static com.badlogic.gdx.utils.Align.center;
+import static com.badlogic.gdx.utils.Align.left;
+import static com.badlogic.gdx.utils.Align.right;
+
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
-import com.badlogic.gdx.utils.Align;
+import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
 import com.epicness.fundamentals.stuff.interfaces.Buttonable;
 import com.epicness.fundamentals.stuff.interfaces.Movable;
+import com.epicness.fundamentals.stuff.interfaces.SpriteBatchDrawable;
 import com.epicness.fundamentals.utils.TextUtils;
 
-import space.earlygrey.shapedrawer.ShapeDrawer;
-
-public class Text implements Buttonable, Movable {
+public class Text implements Buttonable, SpriteBatchDrawable, Movable {
 
     private final BitmapFont font;
-    private String text;
+    private String text, truncate;
     private boolean verticallyCentered, wrap;
-    private float yOffset;
+    private float xOffset, yOffset, targetWidth, scale;
     private int hAlign;
-    private String truncate;
     private final Rectangle bounds;
     private final Color color;
 
     public Text(BitmapFont font, String text) {
         this.font = font;
         this.text = text;
-        hAlign = Align.left;
+        targetWidth = 500f;
+        scale = 1f;
+        hAlign = left;
         bounds = new Rectangle();
-        bounds.width = 500f;
         color = new Color(1f, 1f, 1f, 1f);
         updateBounds();
     }
@@ -36,8 +39,11 @@ public class Text implements Buttonable, Movable {
         this(font, "");
     }
 
+    @Override
     public void draw(SpriteBatch spriteBatch) {
         font.setColor(color);
+        font.getData().setScale(scale);
+
         font.draw(
             spriteBatch,
             text,
@@ -45,25 +51,34 @@ public class Text implements Buttonable, Movable {
             bounds.y + yOffset,
             0,
             text.length(),
-            bounds.width,
+            targetWidth,
             hAlign,
             wrap,
             truncate
         );
     }
 
-    public void drawDebug(ShapeDrawer shapeDrawer) {
+    @Override
+    public void drawDebug(SpriteBatch spriteBatch, ShapeDrawerPlus shapeDrawer) {
+        shapeDrawer.rectangle(
+            bounds.x + xOffset,
+            bounds.y + yOffset,
+            bounds.width,
+            -bounds.height
+        );
         shapeDrawer.rectangle(
             bounds.x,
             bounds.y + yOffset,
-            bounds.width,
+            targetWidth,
             -bounds.height
         );
     }
 
     @Override
     public boolean contains(float x, float y) {
-        return bounds.contains(x, y);
+        float textX = bounds.x + xOffset;
+        return x >= textX && x <= textX + bounds.width &&
+            y <= bounds.y && y >= bounds.y - bounds.height;
     }
 
     @Override
@@ -104,15 +119,18 @@ public class Text implements Buttonable, Movable {
     }
 
     public void hAlignLeft() {
-        hAlign = Align.left;
+        hAlign = left;
+        xOffset = 0f;
     }
 
     public void hAlignCenter() {
-        hAlign = Align.center;
+        hAlign = center;
+        xOffset = (targetWidth - bounds.width) * 0.5f;
     }
 
     public void hAlignRight() {
-        hAlign = Align.right;
+        hAlign = right;
+        xOffset = targetWidth - bounds.width;
     }
 
     public void setVerticallyCentered(boolean centered) {
@@ -120,8 +138,13 @@ public class Text implements Buttonable, Movable {
         yOffset = centered ? bounds.height * 0.5f : 0f;
     }
 
+    public boolean wrapEnabled() {
+        return wrap;
+    }
+
     public void setWrap(boolean wrap) {
         this.wrap = wrap;
+        updateBounds();
     }
 
     public String getTruncate() {
@@ -134,11 +157,11 @@ public class Text implements Buttonable, Movable {
     }
 
     public float getScale() {
-        return font.getScaleX();
+        return scale;
     }
 
     public void setScale(float scale) {
-        font.getData().setScale(scale);
+        this.scale = scale;
         updateBounds();
     }
 
@@ -150,24 +173,33 @@ public class Text implements Buttonable, Movable {
         this.color.set(color);
     }
 
+    public float getTargetWidth() {
+        return targetWidth;
+    }
+
+    public void setTargetWidth(float width) {
+        targetWidth = width;
+        updateBounds();
+    }
+
     public float getWidth() {
         return bounds.width;
     }
 
-    public void setWidth(float width) {
-        bounds.width = width;
-    }
-
-    public float getPlainWidth() {
-        return TextUtils.getTextWidth(this);
-    }
-
     public float getHeight() {
-        return TextUtils.getTextHeight(this);
+        return bounds.height;
     }
 
     private void updateBounds() {
+        float originalScale = font.getScaleX();
+        font.getData().setScale(scale);
+        bounds.width = TextUtils.getTextWidth(this);
         bounds.height = TextUtils.getTextHeight(this);
+        font.getData().setScale(originalScale);
+
+        xOffset = hAlign == left ? 0f :
+            hAlign == center ? (targetWidth - bounds.width) * 0.5f :
+                targetWidth - bounds.width;
         yOffset = verticallyCentered ? bounds.height * 0.5f : 0f;
     }
 }
