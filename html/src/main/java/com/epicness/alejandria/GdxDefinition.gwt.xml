@@ -7,6 +7,7 @@
     <inherits name="com.crashinvaders.vfx.GdxVfxCore" />
     <inherits name="com.crashinvaders.vfx.GdxVfxEffects" />
     <inherits name="com.crashinvaders.vfx.GdxVfxGwt" />
+    <inherits name="com.epicness.Fundamentals" />
     <inherits name="AlejandriaApp" />
     <inherits name="space.earlygrey.shapedrawer" />
     <entry-point class="com.epicness.alejandria.gwt.GwtLauncher" />

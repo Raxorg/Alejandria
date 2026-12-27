@@ -3,7 +3,7 @@ apply plugin: 'com.android.application'
 
 android {
   namespace "com.epicness.alejandria"
-  compileSdk 34
+  compileSdk 36
   sourceSets {
     main {
       manifest.srcFile 'AndroidManifest.xml'
@@ -25,7 +25,7 @@ android {
   }
   defaultConfig {
     applicationId 'com.epicness.alejandria'
-    minSdkVersion 19
+    minSdkVersion 21
     targetSdkVersion 34
     versionCode 1
     versionName "1.0"
@@ -55,6 +55,7 @@ dependencies {
   coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
   implementation "com.badlogicgames.gdx:gdx-backend-android:$gdxVersion"
   implementation project(':core')
+  implementation "com.github.Raxorg:Fundamentals:$fundamentalsVersion:android-assets@aar"
 
   implementation "com.badlogicgames.gdx:gdx-box2d:$gdxVersion"
   implementation "com.badlogicgames.gdx-controllers:gdx-controllers-android:$gdxControllersVersion"
