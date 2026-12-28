@@ -62,7 +62,12 @@ public class FallingSand extends Module<FallingSandDrawable> {
         for (int column = 0; column < SAND_DIMENSION; column++) {
             for (int row = 0; row < SAND_DIMENSION; row++) {
                 if (sandMatrix[column][row].contains(mouseX, mouseY)) {
-                    spawnSand(column, row, new Color(1f, 1f, 1f, 1f).fromHsv(hue, 1f, 1f));
+                    Color color = new Color(1f, 1f, 1f, 1f).fromHsv(hue, 1f, 1f);
+                    spawnSand(column, row, color);
+                    if (column > 0) spawnSand(column - 1, row, color);
+                    if (column < SAND_DIMENSION - 1) spawnSand(column + 1, row, color);
+                    if (row > 0) spawnSand(column, row - 1, color);
+                    if (row < SAND_DIMENSION - 1) spawnSand(column, row + 1, color);
                     hue += 0.25f;
                     hue %= 360f;
                     return;
