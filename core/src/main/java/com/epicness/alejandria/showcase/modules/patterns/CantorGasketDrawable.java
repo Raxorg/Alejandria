@@ -29,8 +29,8 @@ public class CantorGasketDrawable implements ModuleDrawable {
     public void draw(SpriteBatch spriteBatch, ShapeDrawerPlus shapeDrawer, ShapeRendererPlus shapeRenderer) {
         spriteBatch.begin();
 
-        rect.setPosition(SHOWCASE_BUTTON_SIZE, SHOWCASE_STRIPE_HEIGHT);
-        rect.setSize(SHOWCASE_SIZE, SHOWCASE_SIZE);
+        rect.setPosition(SHOWCASE_BUTTON_SIZE + 3f, SHOWCASE_STRIPE_HEIGHT + 3f);
+        rect.setSize(SHOWCASE_SIZE - 6f, SHOWCASE_SIZE - 6f);
         rect.setFillColor(PASTEL_RED);
         rect.setThickness(6f);
         rect.draw(shapeDrawer);
