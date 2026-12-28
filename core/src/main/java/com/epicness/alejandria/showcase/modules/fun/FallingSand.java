@@ -2,7 +2,11 @@ package com.epicness.alejandria.showcase.modules.fun;
 
 import static com.badlogic.gdx.graphics.Color.CLEAR;
 import static com.epicness.alejandria.showcase.constants.FunConstants.SAND_DIMENSION;
+import static com.epicness.alejandria.showcase.constants.FunConstants.SAND_SIZE;
 import static com.epicness.alejandria.showcase.constants.FunConstants.SAND_UPDATE_RATE;
+import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_SIZE;
+import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_X;
+import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_Y;
 
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
@@ -12,6 +16,7 @@ import com.epicness.fundamentals.stuff.shapes.bidimensional.RectanglePlus;
 
 public class FallingSand extends Module<FallingSandDrawable> {
 
+    private final Color spawnColor = new Color(1f, 1f, 1f, 1f);
     private boolean[][] grid;
     private RectanglePlus[][] sandMatrix;
     private float sandTimer;
@@ -32,14 +37,7 @@ public class FallingSand extends Module<FallingSandDrawable> {
     protected FallingSandDrawable setup() {
         drawable = new FallingSandDrawable();
 
-        grid = new boolean[SAND_DIMENSION][];
-        for (int column = 0; column < SAND_DIMENSION; column++) {
-            grid[column] = new boolean[SAND_DIMENSION];
-            for (int row = 0; row < SAND_DIMENSION; row++) {
-                grid[column][row] = false;
-            }
-        }
-
+        grid = new boolean[SAND_DIMENSION][SAND_DIMENSION];
         sandMatrix = drawable.getSandMatrix();
 
         return drawable;
@@ -59,26 +57,23 @@ public class FallingSand extends Module<FallingSandDrawable> {
     }
 
     private void handleSandSpawning() {
-        for (int column = 0; column < SAND_DIMENSION; column++) {
-            for (int row = 0; row < SAND_DIMENSION; row++) {
-                if (sandMatrix[column][row].contains(mouseX, mouseY)) {
-                    Color color = new Color(1f, 1f, 1f, 1f).fromHsv(hue, 1f, 1f);
-                    spawnSand(column, row, color);
-                    if (column > 0) spawnSand(column - 1, row, color);
-                    if (column < SAND_DIMENSION - 1) spawnSand(column + 1, row, color);
-                    if (row > 0) spawnSand(column, row - 1, color);
-                    if (row < SAND_DIMENSION - 1) spawnSand(column, row + 1, color);
-                    hue += 0.25f;
-                    hue %= 360f;
-                    return;
-                }
-            }
-        }
+        float x = mouseX - SHOWCASE_X;
+        float y = mouseY - SHOWCASE_Y;
+        if (x < 0 || x > SHOWCASE_SIZE || y < 0 || y > SHOWCASE_SIZE) return;
+
+        // On shared edges, the original hit test picked the lower index.
+        int column = Math.max(0, (int) Math.ceil(x / SAND_SIZE) - 1);
+        int row = Math.max(0, (int) Math.ceil(y / SAND_SIZE) - 1);
+        spawnColor.fromHsv(hue, 1f, 1f);
+        spawnSand(column, row, spawnColor);
+        if (column > 0) spawnSand(column - 1, row, spawnColor);
+        if (column < SAND_DIMENSION - 1) spawnSand(column + 1, row, spawnColor);
+        if (row > 0) spawnSand(column, row - 1, spawnColor);
+        if (row < SAND_DIMENSION - 1) spawnSand(column, row + 1, spawnColor);
+        hue = (hue + 0.25f) % 360f;
     }
 
     private void evaluateSand() {
-        float diagonalChance;
-        boolean canDiagonal;
         for (int row = 1; row < SAND_DIMENSION; row++) {
             for (int column = 0; column < SAND_DIMENSION; column++) {
                 if (!grid[column][row]) continue;
@@ -89,27 +84,13 @@ public class FallingSand extends Module<FallingSandDrawable> {
                     continue;
                 }
 
-                canDiagonal = false;
-                diagonalChance = 0.5f;
-                if (column > 0 && !grid[column - 1][row - 1]) {
-                    diagonalChance += 0.5f;
-                    canDiagonal = true;
-                }
+                boolean left = column > 0 && !grid[column - 1][row - 1];
+                boolean right = column < SAND_DIMENSION - 1 && !grid[column + 1][row - 1];
+                if (!left && !right) continue;
 
-                if (column < SAND_DIMENSION - 1 && !grid[column + 1][row - 1]) {
-                    diagonalChance -= 0.5f;
-                    canDiagonal = true;
-                }
-
-                if (!canDiagonal) continue;
-
-                if (MathUtils.randomBoolean(diagonalChance)) {
-                    spawnSand(column - 1, row - 1, sandMatrix[column][row].fillColor);
-                    clearSand(column, row);
-                } else {
-                    spawnSand(column + 1, row - 1, sandMatrix[column][row].fillColor);
-                    clearSand(column, row);
-                }
+                int direction = left && (!right || MathUtils.randomBoolean()) ? -1 : 1;
+                spawnSand(column + direction, row - 1, sandMatrix[column][row].fillColor);
+                clearSand(column, row);
             }
         }
     }
@@ -129,8 +110,7 @@ public class FallingSand extends Module<FallingSandDrawable> {
         if (keycode == Input.Keys.SPACE) {
             for (int column = 0; column < SAND_DIMENSION; column++) {
                 for (int row = 0; row < SAND_DIMENSION; row++) {
-                    grid[column][row] = false;
-                    sandMatrix[column][row].fillColor.set(CLEAR);
+                    clearSand(column, row);
                 }
             }
         }
@@ -138,9 +118,7 @@ public class FallingSand extends Module<FallingSandDrawable> {
 
     @Override
     public void touchDown(float x, float y, int button) {
-        mouseX = x;
-        mouseY = y;
-        spawningSand = true;
+        touchDragged(x, y);
     }
 
     @Override

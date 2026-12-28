@@ -20,10 +20,9 @@ public class FallingSandDrawable implements ModuleDrawable {
     private final RectanglePlus frame;
 
     public FallingSandDrawable() {
-        sandMatrix = new RectanglePlus[SAND_DIMENSION][];
+        sandMatrix = new RectanglePlus[SAND_DIMENSION][SAND_DIMENSION];
         float x, y;
         for (int column = 0; column < SAND_DIMENSION; column++) {
-            sandMatrix[column] = new RectanglePlus[SAND_DIMENSION];
             for (int row = 0; row < SAND_DIMENSION; row++) {
                 x = SHOWCASE_X + column * SAND_SIZE;
                 y = SHOWCASE_Y + row * SAND_SIZE;
@@ -39,7 +38,8 @@ public class FallingSandDrawable implements ModuleDrawable {
         spriteBatch.begin();
         for (int column = 0; column < SAND_DIMENSION; column++) {
             for (int row = 0; row < SAND_DIMENSION; row++) {
-                sandMatrix[column][row].drawFilled(shapeDrawer);
+                RectanglePlus cell = sandMatrix[column][row];
+                if (cell.fillColor.a > 0f) cell.drawFilled(shapeDrawer);
             }
         }
         frame.drawBorder(shapeDrawer);
