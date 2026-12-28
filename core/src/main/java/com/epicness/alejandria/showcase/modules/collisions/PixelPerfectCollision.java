@@ -71,6 +71,13 @@ public class PixelPerfectCollision extends Module<PixelPerfectCollisionDrawable>
         }
     }
 
+    @Override
+    protected void exit() {
+        drawable.dispose();
+        pixmap = null;
+        shapes = null;
+    }
+
     private void randomizePosition(SpritePlus shape) {
         float size = shape.getWidth();
         shape.setX(MathUtils.random(0f, VIEWPORT_SIZE.width - size));

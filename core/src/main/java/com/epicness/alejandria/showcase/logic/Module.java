@@ -36,9 +36,9 @@ public abstract class Module<D extends ModuleDrawable> extends ShowcaseLogicHand
     }
 
     public final void exitModule() {
-        drawable = null;
         input.removeInputHandler(this);
         exit();
+        drawable = null;
     }
 
     protected void exit() {
