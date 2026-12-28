@@ -47,10 +47,11 @@ public class PixelPerfectCollision extends Module<PixelPerfectCollisionDrawable>
             if (!shape.getBoundingRectangle().contains(x, y)) {
                 continue;
             }
-            float inRangeEndX = shape.getX() + shape.getWidth();
-            float inRangeEndY = shape.getY() + shape.getHeight();
-            int pixmapX = (int) MathUtils.map(shape.getX(), inRangeEndX, 0, pixmap.getWidth(), x);
-            int pixmapY = (int) MathUtils.map(shape.getY(), inRangeEndY, 0, pixmap.getHeight(), y);
+            // Pixmap rows start at the top, while world Y increases upward.
+            float u = (x - shape.getX()) / shape.getWidth();
+            float v = (shape.getY() + shape.getHeight() - y) / shape.getHeight();
+            int pixmapX = MathUtils.clamp((int) (u * pixmap.getWidth()), 0, pixmap.getWidth() - 1);
+            int pixmapY = MathUtils.clamp((int) (v * pixmap.getHeight()), 0, pixmap.getHeight() - 1);
             Color pixelColor = new Color();
             Color.rgba8888ToColor(pixelColor, pixmap.getPixel(pixmapX, pixmapY));
             if (pixelColor.a == 0) {
