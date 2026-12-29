@@ -15,8 +15,6 @@ import com.epicness.fundamentals.SharedResources;
 // TODO: 8/30/2024 Create a setup tool like liftoff that creates the base structure for screens like splash, menu, game, etc
 // TODO: 8/30/2024 Add "-", "+", "*" and "/" characters to pixel font
 // TODO: 8/30/2024 OPTIMIZE CANTOR GASKET, IT IS TOO SLOW! (Probably multi frame solution)
-// TODO: 8/31/2024 Allow drawDebug to use ShapeDrawer too
-// TODO: 9/1/2024 Make it so I can share a module directly using the url
 // HtmlLauncher: Window.Location.getParameter("whatever"): https://cool.game/?whatever=text
 // TODO: 9/2/2024 Fog of War module
 // TODO: 9/2/2024 Font generation from ttf file using FreeTypeFontGenerator
