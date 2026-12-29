@@ -11,6 +11,8 @@ import com.epicness.fundamentals.stuff.shapes.bidimensional.Line;
 
 public class Spirograph extends Module<SpirographDrawable> {
 
+    private static final float FIXED_STEP = 1f / 120f;
+
     private LinedBall[] linedBalls;
     private DelayedRemovalArray<Line> trailLines;
     // Optimization
@@ -43,8 +45,7 @@ public class Spirograph extends Module<SpirographDrawable> {
     @Override
     public void update(float delta) {
         updateColors(delta);
-        moveCircles(delta);
-        updateLineTimer(delta);
+        stepSimulation(delta);
         fadeLines(delta);
     }
 
@@ -55,19 +56,25 @@ public class Spirograph extends Module<SpirographDrawable> {
         }
     }
 
-    private void moveCircles(float delta) {
+    private void stepSimulation(float delta) {
+        LinedBall ball = linedBalls[1];
+        ball.timer += delta;
+        while (ball.timer >= FIXED_STEP) {
+            moveCircles();
+            addTrailLine(ball);
+            ball.timer -= FIXED_STEP;
+        }
+    }
+
+    private void moveCircles() {
         for (int i = 0; i < linedBalls.length; i++) {
-            linedBalls[i].rotate(delta * linedBalls[i].speed);
+            linedBalls[i].rotate(FIXED_STEP * linedBalls[i].speed);
             if (i == 0) continue;
             linedBalls[i].setCenter(linedBalls[i - 1].getEnd());
         }
     }
 
-    private void updateLineTimer(float delta) {
-        LinedBall ball = linedBalls[1];
-        ball.timer += delta;
-        if (ball.timer < 1f / ball.speed) return;
-
+    private void addTrailLine(LinedBall ball) {
         trailLines.add(new Line(
             ball.lastTrackedPosition.x,
             ball.lastTrackedPosition.y,
@@ -77,7 +84,6 @@ public class Spirograph extends Module<SpirographDrawable> {
             ball.color.cpy()
         ));
         ball.lastTrackedPosition.set(ball.getEnd());
-        ball.timer -= 1f / ball.speed;
     }
 
     private void fadeLines(float delta) {
