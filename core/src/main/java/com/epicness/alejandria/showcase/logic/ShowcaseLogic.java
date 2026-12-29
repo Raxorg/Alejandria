@@ -7,6 +7,7 @@ import com.epicness.alejandria.showcase.modules.animations.SpriteRotationAnimati
 import com.epicness.alejandria.showcase.modules.audio.SoundPitch;
 import com.epicness.alejandria.showcase.modules.bullets.BulletSpawning;
 import com.epicness.alejandria.showcase.modules.collisions.PixelPerfectCollision;
+import com.epicness.alejandria.showcase.modules.controllers.ControllerExample;
 import com.epicness.alejandria.showcase.modules.cursor.BeamAiming;
 import com.epicness.alejandria.showcase.modules.cursor.PointAtCursor;
 import com.epicness.alejandria.showcase.modules.fun.BeepingBalls;
@@ -69,6 +70,8 @@ public class ShowcaseLogic extends Logic {
         registerHandler(new BulletSpawning());
         // Collisions
         registerHandler(new PixelPerfectCollision());
+        // Controllers
+        registerHandler(new ControllerExample());
         // Cursor
         registerHandler(new BeamAiming());
         registerHandler(new PointAtCursor());
