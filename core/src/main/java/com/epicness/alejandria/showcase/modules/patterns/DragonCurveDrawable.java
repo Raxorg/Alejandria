@@ -1,9 +1,12 @@
 package com.epicness.alejandria.showcase.modules.patterns;
 
 import static com.badlogic.gdx.graphics.Color.BLACK;
+import static com.badlogic.gdx.graphics.Color.BLUE;
+import static com.badlogic.gdx.graphics.Color.RED;
 import static com.epicness.alejandria.showcase.constants.PatternsConstants.DRAGON_RECURSIONS;
 import static com.epicness.alejandria.showcase.constants.ShowcaseConstants.SHOWCASE_HALF_SIZE;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -11,99 +14,56 @@ import com.epicness.alejandria.showcase.stuff.modules.ModuleDrawable;
 import com.epicness.fundamentals.rendering.ShapeDrawerPlus;
 import com.epicness.fundamentals.rendering.ShapeRendererPlus;
 
-import java.util.Collections;
-import java.util.LinkedList;
-
 public class DragonCurveDrawable implements ModuleDrawable {
 
-    private final Vector2 head, heading;
-    private final float[] dragonCurve;
-    private int offset;
+    private static final int POINT_COUNT = (int) Math.pow(2, DRAGON_RECURSIONS + 1);
+
+    private final float[] points = new float[POINT_COUNT * 2];
+    private final Color color = new Color(BLUE);
+    private int visibleSegments;
 
     public DragonCurveDrawable() {
-        head = new Vector2();
-        heading = new Vector2();
-        dragonCurve = generateDragonCurve();
-        offset = dragonCurve.length;
-    }
+        points[0] = SHOWCASE_HALF_SIZE - 170f;
+        points[1] = SHOWCASE_HALF_SIZE + 10f;
+        Vector2 heading = new Vector2(0f, 20f);
 
-    private float[] generateDragonCurve() {
-        LinkedList<Boolean> turns = dragonTurns();
-
-        head.set(SHOWCASE_HALF_SIZE + 10f, SHOWCASE_HALF_SIZE - 170f);
-        heading.set(20f, 0);
-
-        float[] curve = new float[(turns.size() + 1) * 2];
-
-        int i = 0;
-        curve[curve.length - 1 - i++] = head.x;
-        curve[curve.length - 1 - i++] = head.y;
-
-        for (Boolean turn : turns) {
-            heading.set(turn(heading, turn));
-            head.x += heading.x;
-            head.y += heading.y;
-            curve[curve.length - 1 - i++] = head.x;
-            curve[curve.length - 1 - i++] = head.y;
-        }
-
-        return curve;
-    }
-
-    private LinkedList<Boolean> dragonTurns() {
-        LinkedList<Boolean> turns = new LinkedList<>();
-        turns.add(true);
-
-        for (int i = 0; i < DRAGON_RECURSIONS; i++) {
-            // Create a reversed copy of turns
-            LinkedList<Boolean> reversed = new LinkedList<>(turns);
-            Collections.reverse(reversed);
-
-            // Add a left turn to turns
-            turns.add(true);
-
-            // Add reflected version of reversed to turns
-            for (boolean turn : reversed) {
-                turns.add(!turn);
+        for (int i = 1; i < POINT_COUNT; i++) {
+            // Halve the step number until it's odd. The remainder after dividing by 4 gives the turn.
+            int step = i;
+            while (step % 2 == 0) {
+                step /= 2;
             }
+            heading.rotate90(step % 4 == 1 ? -1 : 1);
+            int index = i * 2;
+            points[index] = points[index - 2] + heading.x;
+            points[index + 1] = points[index - 1] + heading.y;
         }
-        return turns;
     }
 
-    @SuppressWarnings("SuspiciousNameCombination")
-    private Vector2 turn(Vector2 heading, boolean turnLeft) {
-        Vector2 newHeading = new Vector2();
-        if (turnLeft) {
-            newHeading.x = -heading.y;
-            newHeading.y = heading.x;
-        } else {
-            newHeading.x = heading.y;
-            newHeading.y = -heading.x;
+    public void revealNextSegment() {
+        if (visibleSegments < POINT_COUNT - 1) {
+            visibleSegments++;
+            color.set(BLUE).lerp(RED, (visibleSegments - 1f) / (POINT_COUNT - 2));
         }
-        return newHeading;
+    }
+
+    public void restart() {
+        visibleSegments = 0;
     }
 
     @Override
     public void draw(SpriteBatch spriteBatch, ShapeDrawerPlus shapeDrawer, ShapeRendererPlus shapeRenderer) {
         ScreenUtils.clear(BLACK);
+        if (visibleSegments == 0) return;
+
         spriteBatch.begin();
-        shapeDrawer.path(dragonCurve, offset, dragonCurve.length, 2f, true);
+        float previousColor = shapeDrawer.setColor(color);
+        shapeDrawer.path(points, 0, (visibleSegments + 1) * 2, 2f, true);
+        shapeDrawer.setColor(previousColor);
         spriteBatch.end();
     }
 
     @Override
     public void drawDebug(ShapeDrawerPlus shapeDrawer) {
-    }
-
-    public float[] getDragonCurve() {
-        return dragonCurve;
-    }
-
-    public int getOffset() {
-        return offset;
-    }
-
-    public void setOffset(int offset) {
-        this.offset = offset;
     }
 }
